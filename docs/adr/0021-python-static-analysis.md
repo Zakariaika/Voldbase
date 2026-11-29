@@ -645,10 +645,16 @@ other:
    nothing and cannot be re-verified — so the original **content** stays in the document
    and stays readable, and the derived entry is an addition beside it.
 
-**Reconciling the migration with ADR-0006 and ADR-0009.** ADR-0006 requires
-append-only evidence: a terminal run is immutable, deletion removes whole runs or
-projects, and an existing record must never be mutated in place. The migration **adds
-a record and mutates none**, which is what append-only storage permits; it is not a
+**Reconciling the migration with ADR-0006 and ADR-0009.** ADR-0006 governs terminal
+runs and the evidence they carry: a run in `completed`, `failed` or `cancelled` state
+cannot be overwritten, corrections are new runs rather than edits, and storage grows
+append-only. ADR-0006 does not itself define a record type called an "analysis" or
+its representations; what it establishes is the evidence-preservation principle and
+its append-only consequences. ADR-0021 **applies that principle to analysis
+representations** explicitly: an analysis representation is evidence of what the
+analyzer recorded, so it is not edited, re-digested or replaced in place, and a
+representation change is expressed as an appended record. The migration **adds a
+record and mutates none**, which is what append-only storage permits; it is not a
 correction run and not a licence to edit evidence. It is permitted only when all of
 the following hold:
 
@@ -690,8 +696,34 @@ deleting an ordinary analysis record. Writes that would do that are still refuse
   route to "migrating" a record by writing whatever the caller supplied.
 - A duplicated representation key is refused rather than merged, and no representation
   is ever replaced by another.
-- Deletion still removes whole analyses or documents, as ADR-0006 requires, never a
-  single representation; no read path may drop the v1 entry once a derived one exists.
+- Deletion still removes whole analyses or documents, consistent with ADR-0006's
+  append-only evidence rule (deletion removes whole runs or projects, not individual
+  records), never a single representation; no read path may drop the v1 entry once a
+  derived one exists.
+
+**Only the migration path may produce or persist a derived representation.** The
+migration in steps 1–10 is the only authorized producer of a derived representation,
+and its persistence happens only through the existing atomic write after the
+validation above has succeeded. No other caller, internal or external, may produce
+or persist one:
+
+- `AnalysisRepository.save()` is a repository operation for an analysis record that
+  the analyzer produced — it carries a fresh `analysisId` and is refused when that id
+  already exists with different content. It is **not** a schema-translation operation
+  and must not be used to "migrate" an analysis by submitting a record at a different
+  entry version.
+- An ordinary caller that submits a snapshot whose `analysisId` already exists at a
+  different entry version is refused under `analysis_immutable` (see above). It is
+  never interpreted as a migration, and the document is not rewritten to accommodate
+  it.
+- The migration's derivation, validation and persistence must stay inside one path
+  that no caller can reach with arbitrary content — so that a derived representation
+  can only ever carry the content and digest that step 8 produced. Whether that path is
+  a separate repository method, a migrator object, or an internal flag on the existing
+  save path is an **implementation decision for the storage adapter**; this ADR
+  specifies the boundary and the invariant, not the API. Until that seam is designed,
+  the requirement is that no second entry point to "append a derived representation"
+  exists.
 
 **`summary` is derived, never stored and never trusted.** `StoredAnalysis` has no
 `summary` field; `summarizeAnalysis()` recomputes it from the validated files and
@@ -719,17 +751,44 @@ the document — or records a source digest that does not verify against that so
 `analysis_corrupted`. Two unrelated entries for one `analysisId` at different versions
 are refused the same way.
 
-**Projections resolve a single head representation per analysis.** `listByProject`,
-`findById` and every CLI path that reads them resolve the **head** of each
-`analysisId`: the highest entry version for which this build has a declared pair and
-an available validator. The v1 entry stays in the document and stays verifiable, but it
-is not returned as a second analysis, and the CLI keeps its current output shape — one
-row per analysis, sorted by `analysisId` as today. Reading a specific non-head
-representation (such as the original v1 record) requires an explicit
-representation-scoped read; whether that is a repository method, a CLI flag or direct
-inspection of the (by design hand-readable) document is an implementation decision for
-the unified schema decision and is not chosen here. What is decided here is that no
-default projection may present one analysis twice.
+**Projections resolve one head representation per analysis, only after full validation.**
+`listByProject`, `findById` and every CLI path that reads them first validate the
+whole document, and only then resolve the **head** of each `analysisId` — one entry per
+analysis, never two. Validation must complete successfully before any projection is
+produced:
+
+1. Envelope version (decision 5 step 1) — an unsupported envelope aborts the read
+   (`storage_unsupported_schema`) with no entry, pair, validator or digest inspected.
+2. Declared compatibility pair (step 2) — an undeclared pair is
+   `analysis_corrupted`, with no validator run and no digest rule applied.
+3. Validator availability (step 3) — a declared pair whose validator is unavailable
+   in this build is `analysis_unsupported_schema`, an upgrade instruction, not
+   corruption. A required representation that has a declared pair but no available
+   validator is reported as `analysis_unsupported_schema`; **it is never silently
+   skipped, and an older v1 projection is never returned in its place.** Silent
+   fallback to v1 would present a migrated analysis as though it were still v1 and
+   would hide an upgrade requirement from the caller.
+4. Structural and semantic validation of every entry (steps 5–10), including duplicate
+   representation keys and lineage resolution.
+5. Digest verification of every representation, each against its own digest.
+
+Only after all five succeed may the projection select one head per `analysisId`: the
+highest entry version for which this build has a declared pair and an available
+validator — a property that is guaranteed for every representation that survived
+steps 1–5, so no fallback is needed or permitted. The v1 entry stays in the document
+and stays verifiable, but it is not returned as a second analysis, and the CLI keeps
+its current output shape — one row per analysis, sorted by `analysisId` as today.
+Reading a specific non-head representation (such as the original v1 record) requires
+an explicit representation-scoped read; whether that is a repository method, a CLI
+flag or direct inspection of the (by design hand-readable) document is an
+implementation decision for the unified schema decision and is not chosen here. What
+is decided here is that no default projection may present one analysis twice, and no
+projection may be produced from a document that failed any of steps 1–5.
+
+Silent fallback to an older representation is not authorized by this ADR. If a future
+architecture decision wants a build to tolerate a document whose newer representation
+it cannot validate, that must be an explicit, reviewed change — not a property of
+the projection.
 
 ### 6. Error precedence
 
@@ -1218,9 +1277,12 @@ deployment ordering exists to carry out.
   entries are validated with that pair's rules, their own digests verified, and the
   lineage of a derived entry checked against the source it names.
 - A projection returns **one** entry per `analysisId` — its head representation under
-  the declared pairs this build can validate — while the original v1 entry remains in
-  the document. A document whose representations do not form a consistent source/
-  derived chain is `analysis_corrupted`.
+  the declared pairs this build can validate — **but only after** the five validation
+  steps above have all succeeded for the whole document. A document whose
+  representations do not form a consistent source/derived chain is `analysis_corrupted`.
+  A document that carries a declared pair this build cannot validate is
+  `analysis_unsupported_schema` in full: it is never partially projected, and it is
+  never silently downgraded to an older representation.
 - Any pair the matrix does not declare — including an envelope/entry combination whose
   two numbers differ that the unified decision has not declared — is rejected per
   decision 6, before any validation or digest work: undeclared pairs are
