@@ -5,9 +5,18 @@
 - Builds on: [0005](0005-execution-isolation.md), [0006](0006-evidence-integrity.md),
   [0007](0007-dependency-policy.md), [0009](0009-local-storage-format.md),
   [0016](0016-static-analysis-boundary.md), [0017](0017-architecture-intelligence.md)
-- Amends: [0016](0016-static-analysis-boundary.md) (its "Tree-sitter" rejection applies
-  to the JavaScript/TypeScript phase only; a second front end is added behind the
-  existing `SourceFrontEnd` seam)
+- Amends: [0016](0016-static-analysis-boundary.md): its "Tree-sitter" rejection applies
+  to the JavaScript/TypeScript phase only; a second front end is added behind a
+  `SourceFrontEnd` seam defined by this ADR (**not present on `main` yet**); and its
+  statement that `typescript` is "the single,
+  explicitly justified exception" to ADR-0007's zero-runtime-dependency rule is scoped
+  to the Phase 2A TypeScript parser. This ADR introduces a second, independently
+  justified runtime dependency, so that sentence can no longer be read as "only one
+  runtime dependency ever".
+- Dependency governance: satisfies [ADR-0007](0007-dependency-policy.md) decision 2 —
+  the dependency's purpose, why the standard library is insufficient, its licence, its
+  maintenance status and its removal path are recorded in decision 2. No runtime
+  dependency is added to `src/domain` (ADR-0007 decision 1).
 
 ## Context
 
@@ -34,8 +43,8 @@ Three things make this expensive to reverse, and therefore an ADR:
    original is intact would launder a modified record into a "valid" one, and the
    current read path has exactly that shape.
 
-The recorded-format change in item 2 needs a version number, and this ADR does not
-choose one. `ANALYSIS_SCHEMA_VERSION` (the meaning of one analysis record) and
+The recorded-format change in item 2 requires a versioning determination, and this ADR
+does not make one. `ANALYSIS_SCHEMA_VERSION` (the meaning of one analysis record) and
 `ANALYSES_STORAGE_SCHEMA_VERSION` (the envelope document) are **independent version
 dimensions**: this ADR does not assume they advance together, and it does not assume a
 compatibility pair must be `(next, next)`. Both numbers are deferred to a unified
@@ -47,9 +56,12 @@ allocates no version, claims no migration path and is not implemented. The
 version-specific vocabulary, envelope and migration material below is a set of
 conditional requirements on that decision, not an allocation. Naming Workspace
 Resolution here records that dependency only; it does not implement it, change its
-design or authorize implementation.
+design or authorize implementation. If that decision assigns no new version, v1
+remains the only recorded format, the migration material below does not apply, and the
+Python values this ADR proposes stay unrecorded.
 
-What the investigation established (Steps 3R–3R.3, all read-only, no code changed):
+What the investigation established (Steps 3R–3R.3, all read-only, no code changed),
+and what the current `main` baseline actually contains:
 
 - The current read path (`analysis-storage-schema.ts`) rebuilds every entry through
   `createAnalysisSnapshot` and only then compares the digest. `summary` is derived by
@@ -68,19 +80,22 @@ What the investigation established (Steps 3R–3R.3, all read-only, no code chan
   anyone who edits the file.
 - The JSON repository loads entries into a `Map` keyed by `analysisId`, so a document
   with two entries for one id silently keeps the last one.
-- The Python resolver (`python-imports.ts`) is pure and tested, and its outcome
-  vocabulary (`resolved`, `unresolved`, `external`, `unknown-root`, `outside-root`,
-  `ambiguous`) is deliberately *not* the domain's `ImportEdge.resolution`
-  vocabulary (`resolved-relative`, `unresolved-relative`, `external`,
-  `outside-root`).
+- No Python implementation artifact exists on `main`: there is no `python-imports.ts`,
+  no `tests/python-imports.test.ts` and no Python resolver, extractor or parser adapter,
+  so nothing in this ADR was verified against Python code. The resolver described here —
+  its outcome vocabulary (`resolved`, `unresolved`, `external`, `unknown-root`,
+  `outside-root`, `ambiguous`) and its deliberately distinct relationship to the
+  domain's `ImportEdge.resolution` vocabulary (`resolved-relative`,
+  `unresolved-relative`, `external`, `outside-root`) — is a requirement of this ADR and
+  future work, not an existing, tested module.
 - `web-tree-sitter@0.27.2` (MIT, ESM, no `engines` field) plus a vendored
   `tree-sitter-python` grammar at ABI 15 parses Python in WASM. The probe ran on
   **Node 26.13.1 only**; Node 22.18.0 was never exercised.
 
 The work is therefore staged: the parser, its grammar asset, the encoding subset and
-the domain mapping are decided here; the schema-version allocation and the migration
-are conditional requirements in decision 5, and `.py` activation is a separate, later
-review.
+the domain mapping are decided here as design only; the schema-version allocation and
+the migration are conditional requirements in decision 5; and `.py` activation is a
+separate, later review that the roadmap's Python stage must permit first (decision 1).
 
 ## Decision
 
@@ -94,19 +109,38 @@ with its closed verdict taxonomy (`PASS`, `FAIL`, `INCONCLUSIVE`, `NOT_TESTED`,
 Python support widens what VOLDBASE can observe, and does not turn VOLDBASE into a
 linter or replace any other capability.
 
-Python is a **second `SourceFrontEnd`** in the existing pipeline. It contributes
-only which extensions it owns and how verified text becomes declarations, import
-edges and findings. It does not walk the tree, select files, enforce limits, read
-from the filesystem, build a result, or choose a schema version — those stay in
-`analysis-runner.ts`, exactly once, for every language. A Python analysis is the
-same `AnalysisSnapshot`, stored in the same append-only document, projected by the
-same architecture layer.
+Python is designed as a **second front end** behind a `SourceFrontEnd` seam. That seam
+is specified by this ADR and is **not present on `main`**: the current pipeline exposes
+the `ProjectAnalyzer` port (`src/application/ports.ts`), implemented by
+`TypeScriptStaticAnalyzer` (`src/infrastructure/fs/typescript-analyzer.ts`), and there
+is no `SourceFrontEnd` module and no `analysis-runner.ts` file. The front end
+contributes only which extensions it owns and how verified text becomes declarations,
+import edges and findings. It does not walk the tree, select files, enforce limits, read
+from the filesystem, build a result, or choose a schema version — those must stay in
+one shared analyzer path, exactly once, for every language; that shared path is future
+work, not an existing named module. A Python analysis is the same `AnalysisSnapshot`,
+stored in the same append-only document, projected by the same architecture layer.
+"Append-only" is a product rule, not a description of a file any code may rewrite:
+analyses are appended and are not edited in place, and the only whole-document rewrite
+this ADR discusses is the conditional migration in decision 5, which retains the
+original digest as provenance and does not make ordinary analysis records mutable.
 
 **The parser never executes project code.** A tree-sitter parse builds a syntax tree
 from bytes; it does not import, evaluate, compile to bytecode or spawn an
 interpreter. There is no Python runtime dependency, no `sys.path` inspection, no
 `pip`, no `site-packages` lookup and no network. The resolver that classifies imports
-is a pure function over the path list the runner already verified.
+is a pure function over the path list the shared analyzer path has already verified.
+
+**This ADR authorizes no implementation.** It records design decisions only. It does
+not authorize, schedule or permit any of the following to land: the `web-tree-sitter`
+runtime dependency, the vendored grammar assets, the Python extractor or parser
+adapter, the frozen validator module, the storage migration, or any related
+implementation change. Those changes must not land before the product roadmap's Python
+stage (README, stage 8) permits them; at the time of writing that stage is **Deferred**
+and **Documented only**. The four activation gates below are additional requirements on
+top of that sequencing, not a substitute for it and not an authorization to skip it.
+The agreed MVP deferral is unchanged: nothing here activates Python analysis, and the
+MVP remains JavaScript/TypeScript-only.
 
 **`.py` activation stays deferred.** Nothing in this ADR turns Python on. Activation
 requires, each reviewed on its own:
@@ -114,8 +148,9 @@ requires, each reviewed on its own:
 1. the parser adapter (pinned runtime, vendored grammar, ABI assertion, integrity
    check, cancellation budget);
 2. the extractor (declarations, imports, findings) with its tests;
-3. the domain mapping (decision 8) and the schema migration the unified decision
-   assigns (decision 5);
+3. the domain mapping (decision 8) and, **if** the unified schema-evolution decision
+   assigns one, the schema migration it assigns (decision 5); with no assigned version
+   this gate cannot be satisfied and activation cannot proceed;
 4. integration review: limits, encoding behaviour, error precedence and the
    regression tests in the testing section below, plus Node 22.18.0 verification
    (decision 2).
@@ -170,6 +205,46 @@ Packaging rules for the asset (`vendor/tree-sitter-python/`):
   fails loudly instead of mis-parsing;
 - the runtime's own `tree-sitter.wasm` is located explicitly (`Parser.init({ locateFile })`)
   from the installed package and hashed the same way.
+
+**Dependency governance (ADR-0007 decision 2).** This is the product's **second**
+runtime dependency, independent of the `typescript` parser exception recorded in
+ADR-0016, which this ADR scopes to the Phase 2A TypeScript parser. Under ADR-0007
+decision 2:
+
+- **What it does and why the standard library is insufficient.** It is the JavaScript
+  host that loads and drives a compiled grammar WASM and exposes the syntax tree.
+  `node:*` provides no parser, no WASM-hosted grammar and no tree API; writing one
+  would be a larger, less reviewable surface than the generated grammar plus the
+  existing binding.
+- **Where it lives.** It is an analyzer-adapter dependency, not a domain dependency:
+  `src/domain` keeps zero runtime dependencies (ADR-0007 decision 1), and the planned
+  `SourceFrontEnd` boundary is the only seam this ADR adds.
+- **Licence.** MIT for the runtime (`web-tree-sitter@0.27.2`) and for the vendored
+  grammar (`tree-sitter-python@0.25.0`), as recorded in the evidence table above.
+- **Maintenance status, with its evidence and its limits.** Observed on 2026-11-29
+  from the npm registry and the upstream repository: `0.27.2` is the package's `latest`
+  dist-tag and was published on 2026-11-07; the package has 74 published versions since
+  2019-05-07 and declares no runtime dependencies; it is maintained from
+  `tree-sitter/tree-sitter` (`lib/binding_web`) by eight npm maintainers; that
+  repository is not archived, reports MIT, and its latest release is `v0.27.2`
+  (2026-11-07). Those are release-activity facts, **not** a support commitment: this
+  ADR has not verified a security-response policy, a deprecation policy, long-term
+  release cadence or the project's bus factor, and it does not claim the dependency is
+  "actively maintained" beyond that evidence. The pinned version is what the design
+  depends on, not the upstream's future.
+- **Removal or replacement path.** The parser binding is confined to the adapter behind
+  the `SourceFrontEnd` boundary (once introduced); the resolver, extractor, domain
+  mapping, schema and repository are VOLDBASE's own code. If the dependency is
+  abandoned or becomes unacceptable: (1) pin the last reviewed version, or vendor its
+  driver and WASM bytes, under the existing hash checks; (2) replace the adapter with
+  another WASM tree-sitter binding,
+  or with a parser that produces the same front-end output, without changing the
+  `SourceFrontEnd` contract, the domain vocabulary or the stored format; (3) if no
+  replacement is viable, deactivate the Python front end by removing its extensions,
+  so `.py` files return to `analysis_unsupported_source` while existing records stay
+  readable under their recorded schema. The stored analysis format does not depend on
+  this package's identity; only `analyzerVersion` records which parser generation
+  produced a record.
 
 **Node compatibility is not proven.** The only runtime in which the parser, the ABI
 acceptance and the cancellation behaviour were observed is Node 26.13.1. The project
@@ -250,9 +325,9 @@ here, and the honest statement is that analysis of a hostile file can be slow.
 
 ### 4. Python source encoding (PEP 263 subset)
 
-The shared runner keeps its current behaviour for every language: a file with a
+The shared analyzer path keeps its current behaviour for every language: a file with a
 source extension that contains a NUL byte fails with `analysis_unsupported_source`,
-and the runner decodes bytes as UTF-8 (`decodeSource`). **Neither is changed here**,
+and it decodes bytes as UTF-8 (`decodeSource`). **Neither is changed here**,
 and TypeScript behaviour is untouched.
 
 Because a PEP 263 source may be neither UTF-8 nor NUL-free-in-the-UTF-8-sense, the
@@ -295,13 +370,13 @@ verified against CPython 3.12.3's `tokenize.detect_encoding`:
   consumer may interpret the empty lists as "this module has no declarations or
   imports". A per-file status is a later schema decision (see Open questions).
 - **UTF-16 / UTF-32 are binary for this path,** not "another unsupported PEP 263
-  codec". The shared runner's NUL check runs first: UTF-16/32 text containing any code
+  codec". The shared analyzer path's NUL check runs first: UTF-16/32 text containing any code
   point in `U+0000–U+00FF` carries NUL bytes and is already refused with
   `analysis_unsupported_source`. The Python decoder additionally sniffs the UTF-16/32
   BOMs (`FF FE`, `FE FF`, `00 00 FE FF`, `FF FE 00 00`), but this is **defense in
   depth, not an independently verified path**: it is reachable only for byte sequences
   containing no NUL bytes (pure non-ASCII UTF-16/32, or a lone BOM), and that case was
-  not exercised in the probe. The runner's NUL rule is unchanged; an ASCII file that
+  not exercised in the probe. The analyzer path's NUL rule is unchanged; an ASCII file that
   merely *declares* `# coding: utf-16` is contradictory and falls under the
   unsupported-encoding rule above.
 
@@ -408,7 +483,7 @@ hashed.
 `ANALYSIS_SETTINGS_RULES_V1`, `normalizeAnalysisContentV1`) and are not edited again.
 `ANALYSIS_LANGUAGES_V1` is `['javascript', 'typescript']`: a real v1 analyzer could
 not produce `python`, so a v1 record containing it is corrupt, not "forward
-compatible". The next version's vocabularies are separate constants; v1 validation
+compatible". Any later version's vocabularies are separate constants; v1 validation
 must never be widened to accept a value the new version introduces, and the new
 validation must not be used to verify a v1 record. The v1 canonicalisation is pinned
 by a literal digest taken from that pre-freeze implementation and reproduced by the
@@ -419,7 +494,9 @@ question.
 and aborts on failure. Steps 1–4 are shared by both read paths; steps 5–9 run only for
 a (v1, v1) entry, and step 10 only for an entry at the assigned version. The version
 numbers in these steps are placeholders; the order and the verify-before-transform
-property are the requirement.
+property are the requirement. If the unified decision assigns no version, this
+procedure is inapplicable: there is no assigned version, no pair beyond `(v1, v1)`, and
+reads behave as v1 reads do today.
 
 1. Validate the storage envelope version. An envelope version this build does not
    support stops here with `storage_unsupported_schema`; no entry version, pair,
@@ -450,15 +527,17 @@ property are the requirement.
    the read.
 8. **(v1, v1) Validate the result independently.** Apply the assigned version's
    validation to the transformed record.
-9. **(v1, v1) Compute the new digest and persist.** Compute the **digest under the
-   assigned version's rules** for the transformed record, then persist the complete
-   migrated document atomically on the next save (`#writeToDisk`: temporary file +
-   rename under the existing exclusive lock). Failure behaviour is decision 9.
+9. **(v1, v1) Compute the new digest, retain provenance and persist.** Compute the
+   **digest under the assigned version's rules** for the transformed record, keep the
+   **original v1 digest** as labelled historical provenance (never as the migrated
+   record's integrity proof — see below), then persist the complete migrated document
+   atomically on the next save (`#writeToDisk`: temporary file + rename under the
+   existing exclusive lock). Failure behaviour is decision 9.
 10. **(assigned entry version) Validate and verify.** Apply the **assigned entry
     version's** structural and semantic validation to the entry and recompute its
-    digest under the declared pair's rules, comparing it with the recorded digest. An
-    entry in this pair is not migrated, not transformed and not hashed twice; a
-    mismatch is `analysis_corrupted`.
+    digest under the declared pair's rules, comparing it with the record's **current**
+    digest — never with a retained pre-migration digest. An entry in this pair is not
+    migrated, not transformed and not hashed twice; a mismatch is `analysis_corrupted`.
 
 **The matrix decides compatibility; equality is not a substitute.** The only pair
 declared today is (v1, v1); every further pair is declared when its envelope number,
@@ -471,16 +550,74 @@ explicitly declared with its validator, its digest verification rules and its
 migration behaviour, never because the two versions happen to be adjacent, one of them
 matches the envelope, or both would carry the same number.
 
-Under the proposed migration, the v1 read path transforms the whole document in memory;
-nothing is written by a read. That transformation and its cache semantics are the
-intended post-implementation behaviour (decision 9); today the read path validates v1
-records and does not transform them to a newer version. Because the digest covers
-`schemaVersion`, a migrated v1 record has a **different**
-digest from the v1 record it came from. That is intended: the v1 digest is preserved
-only as a check, never as the current digest. The repository's immutability rule
-(`analysis_immutable`) compares an incoming save against a fresh read of the document
-under the lock (which is itself migrated on read), so re-saving a migrated record is a
-no-op and not a false conflict; a v1 digest is never compared against a newer digest.
+**Migration applies only if a version is assigned.** The migration steps above are
+mandatory *once the unified decision assigns a version*. If that decision assigns no
+new version, no migration exists: v1 remains the only recorded format, `(v1, v1)` is
+the only declared pair, steps 3 and 7–10 are inapplicable, reads validate v1 records
+exactly as the current build does, and the Python vocabulary additions cannot be
+recorded. This ADR does not treat an assignment as having happened.
+
+Under the proposed migration — conditional on that assignment — the v1 read path
+transforms the whole document in memory; nothing is written by a read. That
+transformation and its cache semantics are the intended post-implementation behaviour
+(decision 9); today the read path validates v1 records and does not transform them to a
+newer version.
+
+**Migrated records keep the original digest as provenance.** Because the digest covers
+`schemaVersion`, a migrated v1 record has a **different** digest from the v1 record it
+came from, so the original digest and the current digest cannot be the same value and
+must not be conflated:
+
+1. The **original pre-migration digest is retained** as historical provenance
+   associated with the migrated record. It is not overwritten, recomputed,
+   misrepresented or discarded by the migration.
+2. The retained value is the digest of the **original pre-migration representation**
+   under the frozen v1 rules — not a digest of the transformed representation.
+3. It must **never** be presented as, or used as, proof of the integrity of the
+   migrated representation.
+4. The **migrated representation has its own** integrity verification: the digest
+   computed under the assigned version's canonicalisation and digest rules (steps 8
+   and 10), which is the record's current digest.
+5. The migration **verifies the original record before transforming it** (step 6). A
+   record whose original digest does not verify is `analysis_corrupted` and is not
+   migrated at all.
+6. The retained provenance is distinct and labelled as such; no consumer may compare
+   it against the migrated record's content and call a mismatch corruption.
+
+The part of the migrated representation that carries the retained digest (for example
+a sibling provenance field or an envelope-side record) is **not decided here**. It is a
+recorded-format change that the unified schema-evolution decision must assign and the
+compatibility matrix must declare; until then this ADR states the requirement and
+allocates nothing. If that decision assigns no version, no migrated record exists and
+there is no provenance field to carry.
+
+**Reconciling the migration rewrite with ADR-0006.** ADR-0006 requires append-only
+evidence: a terminal run is immutable, deletion removes whole runs or projects, and an
+existing record must never be mutated in place. The migration is a **narrowly scoped,
+one-time rewrite of the storage representation**, not a licence to edit evidence, and
+it is permitted only when all of the following hold:
+
+- the original representation is verified before transformation (step 6);
+- the transformation is lossless with respect to every recorded fact — ids, project
+  revisions, paths, sizes, timestamps, declarations, imports, findings and settings are
+  carried over unchanged;
+- the original digest is retained as provenance and the transformed bytes get their own
+  verified digest;
+- no read writes anything; the rewrite happens on the next save through the existing
+  atomic write under the lock; and
+- there is no editing path: after migration, ordinary `analysis_immutable` comparisons
+  still apply to the migrated record as evidence.
+
+**Append-only and `analysis_immutable` are not weakened.** The analysis document stays
+append-only in the product sense: analyses are added, and a stored analysis is not
+edited, corrected or "fixed up" by hand or by a tool. The migration is the only rewrite
+this ADR permits, it is a single representation change of the whole document, and it
+must not be cited as precedent for mutating, re-digesting or deleting an ordinary
+analysis record. The repository's immutability rule (`analysis_immutable`) compares an
+incoming save against a fresh read of the document under the lock (which is itself
+migrated on read), so re-saving a migrated record is a no-op and not a false conflict;
+a v1 digest is never compared against a newer digest. That comparison remains in force
+for every later save and is not narrowed by this decision.
 
 **`summary` is derived, never stored and never trusted.** `StoredAnalysis` has no
 `summary` field; `summarizeAnalysis()` recomputes it from the validated files and
@@ -559,7 +696,7 @@ consistency, not for authenticity.
 The resolver's vocabulary and the domain's vocabulary are **not the same**, and must
 not be merged by widening the domain to match the resolver. The mapping is explicit:
 
-| `PythonImportStatus` | `ImportEdge.resolution` | `resolvedPath` | Evidence kept |
+| Resolver outcome (required) | `ImportEdge.resolution` | `resolvedPath` | Evidence kept |
 | --- | --- | --- | --- |
 | `resolved` | `resolved-relative` | the resolved file (module or `__init__.py`) | the path the snapshot proves |
 | `unresolved` | `unresolved-relative` | — | containing packages are known, the module is not |
@@ -568,25 +705,34 @@ not be merged by widening the domain to match the resolver. The mapping is expli
 | `unknown-root` | **`unresolved-root`** (new) | — | a plausible local module exists under a single top-level directory |
 | `ambiguous` | **`ambiguous`** (new) | — | the layout cannot prove a unique target |
 
-Both `unresolved-root` and `ambiguous` are conditional requirements: they need a new
-analysis schema version to be assigned (decision 5). Until then the four-value v1
-vocabulary remains the only recorded vocabulary.
+Both `unresolved-root` and `ambiguous` are conditional requirements: they cannot be
+recorded under the frozen v1 vocabulary. They become recordable only if the unified
+schema-evolution decision (decision 5) assigns a version whose vocabulary carries them
+and declares a compatibility pair that the storage layer accepts; this ADR allocates no
+such version. If that decision assigns no new version, v1 remains the only recorded
+format, the four-value v1 vocabulary remains the only recorded vocabulary, and Python
+records carrying these values are not written at all — the Python front end stays
+inactive rather than writing a value the recorded format cannot represent.
 
 - `unknown-root` must **not** map to `external`: the point of the outcome is that the
   snapshot contains a plausible local module and the import root is unconfigured.
 - `ambiguous` must **not** map to `unresolved-relative`: "the path matches nothing" and
   "the paths conflict" are different statements, and only one of them is about a
   missing file.
-- **What the implementation actually proves** (checked against `python-imports.ts` and
-  `tests/python-imports.test.ts`): `external` means no analysed path names the module
-  anywhere; `unknown-root` means nothing at the project root names it but a module or
-  package for that dotted name exists under **exactly one** top-level directory, so the
-  import root is unconfigured; `unresolved` means the containing packages are visible
-  and the leaf is not; `ambiguous` means the layout cannot establish a unique target
+- **What the resolver must prove, and what has not been verified.** No resolver
+  implementation or test suite exists on `main` (see Context), so the following are
+  **requirements for the future implementation**, not statements checked against
+  existing code: `external` must mean no analysed path names the module anywhere;
+  `unknown-root` must mean nothing at the project root names it but a module or package
+  for that dotted name exists under **exactly one** top-level directory, so the import
+  root is unconfigured; `unresolved` must mean the containing packages are visible and
+  the leaf is not; `ambiguous` must mean the layout cannot establish a unique target
   (module and package of the same name, a missing `__init__.py` in the chain, a bare
   directory, or a root-level relative import whose root package cannot be known).
-  Tests pin each case, including "a `src/`-layout package is unknown-root, not
-  external" and "a genuinely absent name stays external".
+  These cases are acceptance requirements (D18 and the pre-activation checks below),
+  including "a `src/`-layout package is `unknown-root`, not `external`" and "a
+  genuinely absent name stays `external`". They are unverified until the resolver and
+  its tests are implemented and reviewed.
 - **Limits of that distinction, kept as limits:** `unknown-root` is conservative by
   design. It is only considered for absolute imports and only for a module under a
   single top-level directory, so a root such as `backend/src` stays `external`, while
@@ -595,7 +741,8 @@ vocabulary remains the only recorded vocabulary.
   documentation or fixtures from an import root; the ADR records that as an open
   limitation rather than adding heuristics.
 - `implicitPaths` and `itemCandidates` are **conditional evidence and do not become
-  edges.** They are not fields of `ImportEdge` in the new version: the architecture
+  edges.** They are not fields of `ImportEdge` in the version this ADR proposes
+  (should the unified decision assign one): the architecture
   layer turns
   every `resolved-relative` edge into a dependency edge (ADR-0017), so putting
   implicit `__init__.py` files or `from package import item` candidates into `edges`
@@ -742,8 +889,9 @@ must not be collapsed into one another.
 - Initialization, grammar-loading, ABI or runtime parser failures abort the whole
   analysis run. No per-file record is persisted for that failed run; no partial
   analysis result is used, and no declarations or edges are produced.
-- The run fails with `analysis_parser_failure`, the existing documented contract for
-  "a front end could not account for a file it was given" (`analysis-runner.ts`). A
+- The run fails with `analysis_parser_failure`, the existing documented error code for
+  "a front end could not account for a file it was given" (already used by
+  `TypeScriptStaticAnalyzer`; there is no `analysis-runner.ts` module on `main`). A
   more specific code is used only where an existing documented contract already
   requires one — for example `analysis_unsupported_source` for a binary source, which
   is a source-selection decision made before the parser is called, not a parser
@@ -777,8 +925,11 @@ A tree is only ever examined by 10.1; 10.2 and 10.3 abort the run.
 
 **Why a second front end rather than a second analyzer.** The expensive properties of
 Phase 2A — revision verification before and after parsing, per-file digest re-checks,
-source selection, bounds, deterministic result assembly — live in `analysis-runner.ts`.
-A second analyzer class would have to call that runner anyway, so a front end that
+source selection, bounds, deterministic result assembly — belong to the shared analyzer
+path. On `main` those responsibilities are split between
+`analyze-project-service.ts` and `TypeScriptStaticAnalyzer`; the single
+`analysis-runner.ts` named in this ADR is the design target, not an existing module.
+A second analyzer class would have to reuse that shared path anyway, so a front end that
 only owns extensions and extraction is the smallest seam that cannot re-implement (and
 thus weaken) the integrity checks. It also makes the language boundary testable: a
 front end cannot touch the filesystem because it is handed text and bytes.
@@ -793,12 +944,14 @@ reviewability matter more here than parse throughput, which the input bounds alr
 cap.
 
 **Why the digests must move, and why that is safe.** `schemaVersion` is hashed, so a
-record at a new version cannot keep a v1 digest. Keeping v1 digests valid would mean
-hashing `schemaVersion` out of the content, which would invalidate every existing v1 digest
-(all of them were computed with it) and destroy the only check that proves an old
-record is intact. Instead, the v1 digest is verified under frozen v1 rules before any
-transformation, and the new digest is computed afterwards. Old evidence keeps its
-integrity check; new evidence gets a digest that describes the record as it now is.
+record at a new version cannot keep a v1 digest as its current digest. Keeping v1
+digests valid as current digests would mean hashing `schemaVersion` out of the content,
+which would invalidate every existing v1 digest (all of them were computed with it) and
+destroy the only check that proves an old record is intact. Instead, the v1 record is
+verified under frozen v1 rules before any transformation, the new digest is computed
+afterwards, and the original v1 digest is retained as labelled provenance — never as
+the migrated record's integrity proof. Old evidence keeps its own integrity check and
+the record of what it was; the migrated record gets the check that describes it now.
 
 **Why verify before transforming.** Validating a v1 record with the next version's
 rules and hashing the result would accept a record whose stored digest was never
@@ -922,7 +1075,10 @@ the remaining boundary is documented rather than described as security.
 ## Compatibility and migration strategy (conditional)
 
 Everything in this section is conditional on the unified schema-evolution decision
-assigning a version (decision 5); the version numbers are placeholders.
+assigning a version (decision 5); the version numbers are placeholders. If that
+decision assigns no version, only the `(v1, v1)` bullet under **Reading** below
+describes behaviour, nothing in **Writing** beyond v1 applies, and no migration or
+deployment ordering exists to carry out.
 
 **Reading.**
 
@@ -946,42 +1102,55 @@ assigning a version (decision 5); the version numbers are placeholders.
   ("no migration path"), also at step 1.
 - Structural damage anywhere: `analysis_corrupted`, file left byte-for-byte as found.
 
-**Writing.** New and migrated records are written under the declared pair's envelope
-version (which may differ from the entry version) with entries at the assigned entry
-version, by `#writeToDisk` under the exclusive lock, atomically (temporary file +
-rename). A failed migration never writes; a successful read followed by an
-unrelated save persists the migrated document. There is no down-migration: a file at
-the new version is not readable by a v1 build, which is why the error must be a clear
-upgrade instruction and never a corruption claim.
+**Writing.** In the assigning branch, new and migrated records are written under the
+declared pair's envelope version (which may differ from the entry version) with entries
+at the assigned entry version, by `#writeToDisk` under the exclusive lock, atomically
+(temporary file + rename). A failed migration never writes; a successful read followed
+by an unrelated save persists the migrated document. There is no down-migration: a file
+at the new version is not readable by a v1 build, which is why the error must be a clear
+upgrade instruction and never a corruption claim. If no version is assigned, every write
+stays at v1 under `(v1, v1)` and no migrated document exists.
 
-**Digest continuity.** A migrated record's new digest differs from its v1 digest by
-design. The v1 digest is preserved only as the verification input at step 6; it is not
-retained in the migrated record as a second digest, because two digests over the same
-content invite the question of which one is authoritative. If provenance of the
-migration itself is later required, it needs a field outside the hashed content and
-its own decision.
+**Digest continuity and provenance.** A migrated record's current digest differs from
+its v1 digest by design, and each is authoritative for a different thing: the v1 digest
+for the original pre-migration representation, the new digest for the migrated record.
+The v1 digest is (a) the verification input at step 6 **and** (b) retained as labelled
+historical provenance on the migrated record, per decision 5. It is never a digest of
+the transformed representation and never proof of its integrity; verifying the migrated
+record uses its own current digest. Where that provenance is stored — a field outside
+the hashed content, an envelope-side record, or another shape — is deferred to the
+unified schema-evolution decision and is not allocated here. Storing it must never
+silently overwrite the original integrity evidence or present the retained value as
+current.
 
 **Compatibility with the rest of the product.** Import, storage and architecture
 behaviour is unchanged. The architecture layer reads `resolved-relative` edges only;
 `unresolved-root` and `ambiguous` produce no edge, which is the same treatment
 unresolved imports already receive. JavaScript/TypeScript analyses keep their
 vocabulary, their analysis behaviour and their CLI output, and v1 verification keeps its
-frozen canonicalisation and digest rules (`normalizeAnalysisContentV1`). Their stored
-digests do change when a v1 record is migrated: `schemaVersion` is part of the hashed
-content, so the migrated record carries a new digest (step 9). That one-time
-change applies to every migrated record, not only to JavaScript/TypeScript ones.
+frozen canonicalisation and digest rules (`normalizeAnalysisContentV1`). In the
+assigning branch their stored digests do change when a v1 record is migrated:
+`schemaVersion` is part of the hashed content, so the migrated record carries a new
+current digest (step 9) while the original v1 digest is retained as provenance. That
+one-time change applies to every migrated record, not only to JavaScript/TypeScript
+ones. If no version is assigned, no digest changes and no record is rewritten.
 
-**Deployment order.** The new entry version, its declared envelope version and the
-migration between them land **before** the Python front end is enabled, so that no
-build can write a Python record it cannot read. Enabling `.py` without the migration would produce records that a v1 build
-rejects as corrupt — the failure this ordering prevents.
+**Deployment order.** In the assigning branch, the new entry version, its declared
+envelope version and the migration between them land **before** the Python front end is
+enabled, so that no build can write a Python record it cannot read. Enabling `.py`
+without the migration would produce records that a v1 build rejects as corrupt — the
+failure this ordering prevents. If no version is assigned, there is no migration to
+deploy and the Python front end stays disabled (decision 1).
 
 ## Testing and verification requirements
 
 These are the regression tests the change must ship with; expected results are exact,
-and each protects a named code path. None of them exists today. Tests that name a new
-schema version (D4, D7–D9, D11–D13, D19) are conditional on the unified decision
-assigning one; their version numbers are placeholders.
+and each protects a named code path. None of them exists today: there is no Python
+resolver, extractor or parser adapter on `main`, so no D-row can be reported as passing,
+and D18 in particular is an acceptance requirement for code that does not exist yet.
+Tests that depend on a new schema version (D4, D7–D9, D11–D13, D18, D19) are
+conditional on the unified decision assigning one; their version numbers are
+placeholders.
 
 | # | Test | Expected | Protected path |
 | --- | --- | --- | --- |
@@ -1002,8 +1171,8 @@ assigning one; their version numbers are placeholders.
 | D15 | A `.py` file whose tree contains an `ERROR`/`MISSING` node while other lines are valid, including a resolvable `from pkg import mod` | Zero declarations and zero imports for that file; one `VB001` `warning`/`conditional` finding; no `resolved-relative` edge, therefore no architecture edge | partial-tree policy (decision 10) |
 | D16 | A save that would persist a migrated document, with the temporary-file write forced to fail | `storage_write_failed`; the document on disk byte-identical to before; `listByProject` still returns the pre-save analyses; no `.tmp` left (or, if cleanup fails too, only a `.tmp`); a later save succeeds | `#writeToDisk` + `save` ordering (decision 9) |
 | D17 | The same save with **rename** forced to fail | `storage_write_failed`; disk unchanged; in-memory map unchanged (record not added); a following successful save writes the complete document once, with no duplicate and no lost record | decision 9 |
-| D18 | `fromPath: app.py`, paths `src/myapp/__init__.py`, `src/myapp/core.py`, import `myapp.core` | Resolver status `unknown-root` → domain `unresolved-root`; no `resolvedPath`; no architecture edge. A genuinely absent name (`requests`) stays `external`; neither becomes `unresolved-relative` | resolver → domain mapping (decision 8) |
-| D19 | A valid v1 entry whose stored `files`/`declarations`/`imports`/`findings`/`supportedExtensions` arrays are permuted, digest left as recorded | The **original recorded v1 digest still verifies** — the frozen v1 normaliser sorts those arrays before hashing, so a permitted permutation is not a content change and preserves the original v1 digest. Migration then computes a **newly computed digest for the new version**, because `schemaVersion` is hashed and changes. The v1 and new digests are never expected to be equal and are never compared with each other: the v1 digest is only the pre-transform check, the new digest is the current record's digest. Re-saving writes the same document as saving the already-ordered record, that is, the ordered form plus its new-version digest | frozen v1 normaliser (permitted reordering) |
+| D18 | `fromPath: app.py`, paths `src/myapp/__init__.py`, `src/myapp/core.py`, import `myapp.core` (acceptance requirement for the future resolver; it cannot run today because no resolver exists) | Resolver status `unknown-root` → domain `unresolved-root`; no `resolvedPath`; no architecture edge. A genuinely absent name (`requests`) stays `external`; neither becomes `unresolved-relative` | resolver → domain mapping (decision 8) |
+| D19 | A valid v1 entry whose stored `files`/`declarations`/`imports`/`findings`/`supportedExtensions` arrays are permuted, digest left as recorded | The **original recorded v1 digest still verifies** — the frozen v1 normaliser sorts those arrays before hashing, so a permitted permutation is not a content change and preserves the original v1 digest. Migration then computes a **newly computed digest for the new version**, because `schemaVersion` is hashed and changes. The v1 and new digests are never expected to be equal and are never compared with each other: the v1 digest is the pre-transform check and the retained provenance, the new digest is the current record's digest. Re-saving writes the same document as saving the already-ordered record, that is, the ordered form plus its new-version digest | frozen v1 normaliser (permitted reordering) |
 | D20 | Cancel a parse of a fixed, checked-in Python fixture using a deliberately small, explicit step budget (not the production proposal) chosen so the fixture demonstrably reaches it under the pinned runtime; the fixture and its expected callback count are recorded. The callback asserts every invocation and returns literal `true` when the configured threshold is reached; then call `reset()`, parse a second file and re-parse the first | The callback count reaches the configured threshold (the test asserts the counter equals the budget at cancellation); `parse` returns `null` at budget exhaustion; the run reports `analysis_limit_exceeded`; **no `VB001`** and no partial analysis result are produced; the parses after `reset()` each match a fresh parser's tree (same structure, no `ERROR` attributable to the aborted parse), proving the next parse is independent. This tests budget exhaustion only; it is not a hard timeout and not a CPU-time guarantee | cancellation + `reset()` (decisions 3, 10.2) |
 | D21 | Parser/environment failures kept distinct: (a) grammar loading — invalid grammar WASM and a missing grammar file; (b) ABI incompatibility — a genuinely rebuilt incompatible grammar artifact (a patched version field may document the runtime guard but is not sufficient proof); (c) runtime initialization — missing and invalid runtime WASM rejected by `Parser.init`, with each scenario executed in a fresh Node.js process so cached `Parser.init()` state cannot hide the failure; (d) runtime parse failure — a `parse` call that throws. Add repository-level integration coverage that drives parser initialization and runtime parse failures through the analysis runner and repository boundary | `analysis_parser_failure` in every case; **no `VB001`**; no tree is used and no partial analysis result is produced; no analysis record is persisted for the failed run. Grammar loading, ABI incompatibility, runtime initialization and runtime parse failures remain distinct triggers: initialization cases are testable before any file is parsed, runtime parse failures during a parse | parser initialization, language loading, the parse call and the persistence boundary (decision 10.3) |
 | D22 | A checked-in v1 fixture (specified below) canonicalised by the frozen v1 normaliser; the expected digest `36c3084b405194a16122df4c6d84a01a7d57740e684cfb2b4b2dd6d5b68c0028` is stored as a literal in the test source | The normaliser reproduces the literal exactly, with no ordering, escaping or key-order drift; the expected value is never computed from the implementation under test at run time and never regenerated dynamically | frozen v1 normaliser (`normalizeAnalysisContentV1`) + v1 canonical JSON ordering |
@@ -1054,7 +1223,7 @@ returning literal `true` → `null` →
 returns not cancelling; cookies on line 1, line 2 after a comment, line 2 after code
 (ignored), inside a string (ignored), `# CODING:` (ignored); BOM + UTF-8 cookie, BOM +
 conflicting cookie, declared `utf-16` in ASCII bytes, UTF-16LE bytes with BOM (noting
-that most such files are refused by the runner's NUL rule before the Python decoder
+that most such files are refused by the analyzer path's NUL rule before the Python decoder
 runs); `unknown-root` → `unresolved-root` with no edge and no `resolvedPath`;
 `ambiguous` → `ambiguous`; `implicitPaths`/`itemCandidates` never becoming edges; and
 the JavaScript/TypeScript digest freeze
@@ -1062,16 +1231,25 @@ the JavaScript/TypeScript digest freeze
 
 ## Consequences
 
-- Recording Python analyses requires a new analysis record version, and an envelope
-  whose declared compatibility matrix accepts it — the two numbers need not be equal.
-  A v1 build meeting such a file fails with `storage_unsupported_schema` and must be
-  upgraded. Which numbers those are, and which pair is declared, remain deferred
-  (decision 5). That is a visible, one-directional floor on supported
-  versions.
-- Every existing analysis is migrated in memory on first read and rewritten on the next
-  save once the unified decision assigns a version and the migration is implemented.
-  Ids, project revisions, files, findings and timestamps are preserved; digests change
-  once, by design.
+- **If** the unified schema-evolution decision assigns a compatible version, recording
+  Python analyses requires that analysis record version and an envelope whose declared
+  compatibility matrix accepts it — the two numbers need not be equal. A v1 build
+  meeting such a file would fail with `storage_unsupported_schema` and must be upgraded.
+  Which numbers those are, and which pair is declared, remain deferred (decision 5);
+  this ADR allocates none.
+- **If that decision assigns no new version**, v1 remains the only recorded format and
+  the only declared pair is `(v1, v1)`. Python's `python` language value,
+  `unresolved-root` and `ambiguous` are then not recordable at all, the migration in
+  decision 5 does not apply, no existing analysis is rewritten, and Python analysis
+  cannot be activated. That branch is a valid outcome of the unified decision, not a
+  failure of this ADR; it simply leaves this ADR's Python vocabulary as unactivated
+  future work.
+- In the assigning branch, every existing analysis is migrated in memory on first read
+  and rewritten on the next save once the migration is implemented. Ids, project
+  revisions, files, findings and timestamps are preserved; the migrated record gets a
+  new current digest once, by design, and the original v1 digest is retained as
+  provenance rather than discarded (decision 5). No ordinary analysis record becomes
+  editable: append-only and `analysis_immutable` still apply.
 - The analysis document gains a stricter read path: settings counters are validated,
   duplicate ids are refused, and unknown entry versions stop being reported as
   corruption. A previously "readable" hand-edited file may now be refused; that is the
@@ -1087,13 +1265,14 @@ the JavaScript/TypeScript digest freeze
 - Python findings are deliberately weaker claims than TypeScript's: `VB001` is a
   warning with `conditional` certainty, so a Python file with a parse problem cannot be
   read as "this project is broken".
-- `unresolved-root` and `ambiguous` appear in the stored vocabulary and in JSON output,
-  so downstream consumers (architecture, future reports) must treat them as
-  "no edge", not as errors.
+- In the assigning branch, `unresolved-root` and `ambiguous` appear in the stored
+  vocabulary and in JSON output, so downstream consumers (architecture, future
+  reports) must treat them as "no edge", not as errors. If no version is assigned they
+  are never recorded (decision 8).
 - A file whose declared encoding is unsupported or contradictory is recorded but not
   extracted: it contributes a conditional `VB006` finding and no declarations or
-  imports. A file containing a NUL byte is not in this category: the shared runner
-  rejects it with `analysis_unsupported_source` before the Python decoder runs, and it
+  imports. A file containing a NUL byte is not in this category: the shared analyzer
+  path rejects it with `analysis_unsupported_source` before the Python decoder runs, and it
   is never recorded as an unsupported-encoding file. Reports must read that finding,
   because the empty lists alone do not mean "empty module".
 - A file whose tree contains `ERROR`/`MISSING` nodes loses all of its declarations and
@@ -1171,8 +1350,11 @@ the JavaScript/TypeScript digest freeze
   edge semantics — deliberately out of scope for a new version.
 - Whether a future storage version should ever permit mixed entry versions (currently:
   no), and what would justify it.
-- The removal path if `web-tree-sitter` is abandoned: it is reachable — the resolver,
-  front end and schema are ours; only the WASM binding would need replacing — but no
-  alternative binding has been evaluated.
+- The concrete replacement parser if `web-tree-sitter` is abandoned: decision 2
+  records the removal path through the `SourceFrontEnd` seam, but which alternative
+  WASM binding or parser fills it has not been evaluated.
+- Where the retained original digest is carried on a migrated record (a field outside
+  the hashed content, an envelope-side record, or another shape) — required by
+  decision 5, assigned by the unified schema-evolution decision, and not chosen here.
 - Whether a wall-clock safety valve is worth its nondeterminism, and if so, where it is
   recorded.
