@@ -476,7 +476,8 @@ This ADR chooses none of those answers. Its only requirement here is procedural:
 unified decision must contain an explicit determination for each question and must
 declare its compatibility pairs rather than deriving them from arithmetic. A record that
 says "some version, to be decided" satisfies neither this ADR nor the matrix rule above
-that an undeclared pair is `analysis_corrupted`.
+that an undeclared pair with no supported forward-compatibility evidence is
+`analysis_corrupted`.
 
 **What a new version must add (conditional).** Once a version is assigned, the record
 vocabulary it defines must contain the `python` language value (already present in the
@@ -766,7 +767,12 @@ produced:
 1. Envelope version (decision 5 step 1) — an unsupported envelope aborts the read
    (`storage_unsupported_schema`) with no entry, pair, validator or digest inspected.
 2. Declared compatibility pair (step 2) — an undeclared pair is
-   `analysis_corrupted`, with no validator run and no digest rule applied.
+   `analysis_corrupted` **unless** a supported mechanism (numeric version ordering
+   beyond this build's known maximum, or a forward-compatibility signal specified by
+   the unified decision and implemented by this build) identifies it as a newer valid
+   representation, in which case it is `analysis_unsupported_schema`. No validator runs
+   and no digest rule is applied in either case, and the pair is never validated,
+   projected or partially read.
 3. Validator availability (step 3) — a declared pair whose validator is unavailable
    in this build is `analysis_unsupported_schema`, an upgrade instruction, not
    corruption. A required representation that has a declared pair but no available
@@ -822,8 +828,12 @@ adjacency of the versions is consulted.
 
 - Under a supported envelope, an **undeclared** pair — an envelope/entry version pair
   that is absent from the explicitly declared compatibility matrix — is rejected with
-  `analysis_corrupted`. No validator runs and no digest rule is applied, because there
-  is no declared meaning to check.
+  `analysis_corrupted` **unless** a supported mechanism (numeric version ordering beyond
+  this build's known maximum, or a forward-compatibility signal specified by the unified
+  decision and implemented by this build) identifies it as a newer valid representation,
+  in which case it is `analysis_unsupported_schema`. No validator runs and no digest
+  rule is applied in either case, and the pair is never validated, projected or
+  partially read, because there is no declared meaning to check.
 - A **declared** pair with no available validator in this build returns
   `analysis_unsupported_schema`: an upgrade instruction, not corruption, with no
   validation or digest rule applied.
@@ -850,11 +860,37 @@ because it depends on whether the unified decision (a) increases a version numbe
 (b) specifies a forward-compatibility signal. That decision is therefore required to
 satisfy the following: any representation it introduces must be either (i) numerically
 newer than older builds' known maxima, so they report an upgrade instruction rather
-than corruption, or (ii) accompanied by a forward-compatibility signal those older builds
-can evaluate without validating or partially reading the unknown pair. If the decision
+than corruption, or (ii) accompanied by a forward-compatibility signal those older builds can evaluate
+without validating or partially reading the unknown pair, where that signal is part of a
+format or contract they already understand (see *Forward-compatibility signals must be
+readable by the readers they target* below). If the decision
 can do neither, it must not introduce the representation. ADR-0021 forces no
 envelope-version increment and allocates no version or pair; it records this
 requirement and leaves the choice to that decision.
+
+**Forward-compatibility signals must be readable by the readers they target.** The
+existing architecture provides no forward-compatibility signal mechanism: an older
+released reader knows only the integer envelope version and the integer entry version,
+compares them against its own known maxima, and consults its declared-pair matrix. It
+cannot evaluate a marker, registry, field, API or protocol that it does not already
+understand. Consequently:
+
+1. A signal-based solution is valid only if the signal is part of a format or contract
+   that the relevant older readers already understand and can safely evaluate. A signal
+   introduced by a later build is not automatically readable by builds released before
+   it.
+2. If older readers do not already understand such a signal, introducing it cannot
+   retroactively make those readers compatible. They will continue to classify an
+   unknown pair by the rules they already implement.
+3. In that case the unified schema-evolution decision must use a versioning boundary
+   those older readers already enforce (a number they already compare), or explicitly
+   accept that those older builds cannot safely distinguish the new representation and
+   must not claim forward compatibility for them.
+4. ADR-0021 invents no marker, registry, field, API or protocol in this correction,
+   and it does not force an envelope-version increase. It states the constraint and
+   leaves the concrete choice to that decision. If the existing architecture cannot
+   establish a safe signal contract, the mechanism is deferred rather than implied to
+   already exist.
 
 A declared pair fixes the entry version it validates, and therefore which
 representations it can carry: under a pair whose entry version is v1, every v1 entry is
@@ -1322,12 +1358,14 @@ deployment ordering exists to carry out.
   and implemented by this build) identifies it as a newer valid representation, in
   which case it is `analysis_unsupported_schema` (or `storage_unsupported_schema` at
   envelope level) and is not validated, projected or partially read. ADR-0021 does not
-  itself specify such a signal.
+  itself specify such a signal, and any such signal must be part of a format or contract
+  that the readers expected to evaluate it already understand (see below).
 - Any pair the matrix does not declare — including an envelope/entry combination whose
   two numbers differ that the unified decision has not declared — is rejected per
   decision 6, before any validation or digest work: undeclared pairs are
-  `analysis_corrupted`, and a declared pair this build cannot validate is
-  `analysis_unsupported_schema`.
+  `analysis_corrupted` unless a supported mechanism identifies them as a newer valid
+  representation, in which case they are `analysis_unsupported_schema`; a declared pair
+  this build cannot validate is `analysis_unsupported_schema`.
 - Envelope newer than the build: `storage_unsupported_schema` with an upgrade message.
   This is what an older VOLDBASE says when it meets a file at a newer schema version,
   and it is correct — the alternative (trying to read it) would be guessing. The
@@ -1360,8 +1398,10 @@ Until then the storage cost of migration is roughly double the analysis bytes.
 **Older readers.** A v1 build cannot read a document that contains a derived entry: if
 the envelope version moved it fails with `storage_unsupported_schema` (decision 5 step
 1), and if the envelope stayed put the entry version is either an undeclared pair
-(`analysis_corrupted`) or a declared pair without an available validator
-(`analysis_unsupported_schema`). That ordering is correct and must be reported as an
+(`analysis_corrupted`, unless a supported mechanism identifies it as a newer valid
+representation, in which case `analysis_unsupported_schema`) or a declared pair without
+an available validator (`analysis_unsupported_schema`). That ordering is correct and must
+be reported as an
 upgrade instruction, never as corruption. Deleting the derived entries to "downgrade"
 the file is not a supported operation: it would be a hand edit of evidence and would
 leave the lineage of a re-created derived entry unverifiable. Whether a build may ever
@@ -1628,7 +1668,10 @@ the JavaScript/TypeScript digest freeze
   pair by (a) increasing a version number, (b) specifying a forward-compatibility
   signal, or (c) both, and, if (b), what that signal is and how an older build
   evaluates it without validating or partially reading the unknown pair. ADR-0021
-  invents no such signal and forces no version increase.
+  invents no such signal and forces no version increase. Given the existing
+  architecture, such a signal is only feasible if it is part of a format or contract
+  older readers already understand; otherwise those readers cannot evaluate it and
+  must not be claimed forward-compatible.
 - Whether older representations may ever be compacted away once their derived
   representation has been verified, and what evidence such a compaction would have to
   retain. Not authorized here; ADR-0006 defers retention and compaction.
