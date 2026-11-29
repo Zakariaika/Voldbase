@@ -440,6 +440,12 @@ to the recorded format, not only Python's:
   record. That is a recorded-format change like any other: the decision must assign it
   and the compatibility matrix must declare it, and it may not authorize rewriting or
   replacing an existing representation.
+- Forward compatibility of representations with older readers: how an older build
+distinguishes a valid newer representation (or a document carrying one) from
+  corruption, and which mechanism (version-number increase, forward-compatibility
+  signal, or both) it provides. ADR-0021 does not assume an envelope-version increase
+  and does not invent a signal; the decision must satisfy the requirement stated in
+  decision 6.
 
 Recording Workspace Resolution in this scope records its dependency on the version
 decision only. It does not implement Workspace Resolution, change its design, or treat
@@ -800,7 +806,8 @@ One rule per failure, decided in this order:
 | Envelope `schemaVersion` is a supported integer but **older** than any migration path this build has (today: `< 1`) | `storage_unsupported_schema` |
 | Envelope `schemaVersion` missing, non-numeric, non-integer, or the document is not an object | `analysis_corrupted` |
 | Entry `schemaVersion` missing or not an integer | `analysis_corrupted` |
-| Envelope version is supported but the (envelope, entry) pair is absent from the declared compatibility matrix | `analysis_corrupted` |
+| Envelope version is supported but the (envelope, entry) pair is absent from the declared compatibility matrix, and no supported mechanism identifies it as a newer valid representation | `analysis_corrupted` |
+| Envelope version is supported, the (envelope, entry) pair is absent from this build's matrix, but a supported mechanism (numeric version ordering beyond this build's known maximum, or a forward-compatibility signal specified by the unified decision and implemented by this build) identifies it as a newer valid representation | `analysis_unsupported_schema` |
 | The (envelope, entry) pair is declared but this build lacks the validator it requires | `analysis_unsupported_schema` |
 | Invalid entry structure, invalid semantic values (including settings), duplicate representation key | `analysis_corrupted` |
 | A representation's lineage names a source absent from the document, or its recorded source digest does not verify against that source | `analysis_corrupted` |
@@ -822,6 +829,32 @@ adjacency of the versions is consulted.
   validation or digest rule applied.
 - Only a **declared** pair whose required validator exists proceeds to structural and
   semantic validation, and then to digest reconstruction and comparison.
+
+**Compatibility failure is not corruption.** An undeclared pair is `analysis_corrupted`
+only when this build cannot establish that it is a newer valid representation. The only
+mechanisms this build supports for that establishment are (a) numeric version ordering
+— an envelope or entry version beyond this build's known maximum is already reported as
+`storage_unsupported_schema` (step 1) or `analysis_unsupported_schema` before the matrix
+is consulted — and (b) a forward-compatibility signal that the unified schema-evolution
+decision specifies and this build implements. If neither applies, the pair is treated as
+`analysis_corrupted`, because this build has no basis to claim it is a valid newer
+representation rather than damaged data, and it will not validate, project or partially
+read it.
+
+This rule does not let an older build silently accept unknown data: an unknown pair is
+never validated, never projected and never trusted. It is either rejected as an upgrade
+instruction (when a supported mechanism identifies it as newer) or as corruption (when
+no such mechanism applies). The choice between those two outcomes for a pair whose
+numbers stay within an older build's known range is not something ADR-0021 can settle,
+because it depends on whether the unified decision (a) increases a version number or
+(b) specifies a forward-compatibility signal. That decision is therefore required to
+satisfy the following: any representation it introduces must be either (i) numerically
+newer than older builds' known maxima, so they report an upgrade instruction rather
+than corruption, or (ii) accompanied by a forward-compatibility signal those older builds
+can evaluate without validating or partially reading the unknown pair. If the decision
+can do neither, it must not introduce the representation. ADR-0021 forces no
+envelope-version increment and allocates no version or pair; it records this
+requirement and leaves the choice to that decision.
 
 A declared pair fixes the entry version it validates, and therefore which
 representations it can carry: under a pair whose entry version is v1, every v1 entry is
@@ -1283,6 +1316,13 @@ deployment ordering exists to carry out.
   A document that carries a declared pair this build cannot validate is
   `analysis_unsupported_schema` in full: it is never partially projected, and it is
   never silently downgraded to an older representation.
+- Forward compatibility of an unknown pair: if a document carries a pair this build
+  does not declare, it is `analysis_corrupted` unless a supported mechanism (numeric
+  version ordering, or a forward-compatibility signal specified by the unified decision
+  and implemented by this build) identifies it as a newer valid representation, in
+  which case it is `analysis_unsupported_schema` (or `storage_unsupported_schema` at
+  envelope level) and is not validated, projected or partially read. ADR-0021 does not
+  itself specify such a signal.
 - Any pair the matrix does not declare — including an envelope/entry combination whose
   two numbers differ that the unified decision has not declared — is rejected per
   decision 6, before any validation or digest work: undeclared pairs are
@@ -1584,6 +1624,11 @@ the JavaScript/TypeScript digest freeze
   v1 entry without turning it into a second analysis in any default projection —
   required by decision 5, assigned by the unified schema-evolution decision, and not
   chosen here.
+- Whether the unified schema-evolution decision will introduce any new representation
+  pair by (a) increasing a version number, (b) specifying a forward-compatibility
+  signal, or (c) both, and, if (b), what that signal is and how an older build
+  evaluates it without validating or partially reading the unknown pair. ADR-0021
+  invents no such signal and forces no version increase.
 - Whether older representations may ever be compacted away once their derived
   representation has been verified, and what evidence such a compaction would have to
   retain. Not authorized here; ADR-0006 defers retention and compaction.
