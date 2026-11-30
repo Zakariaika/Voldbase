@@ -1,6 +1,7 @@
 VOLDBASE — TRADEMARK AND BRAND USE POLICY
 
-Status: draft, 2026-11-19. This policy is part of the licensing documentation but
+Status: draft, 2026-11-19; revised 2026-11-30 to align with the Business Source
+License 1.1. This policy is part of the licensing documentation but
 is not itself a trademark licence. It has not been reviewed by a lawyer. It does
 not state that any mark is registered, and it does not claim rights beyond those
 that actually exist.
@@ -44,10 +45,13 @@ or owned exclusively, and it does not describe the scope of any such right.
 
 3. RELATION TO THE LICENCE
 
-`LICENSE` grants rights in software, not in the Brand (`LICENSE` section 10). A
-permission to use, copy or distribute the Software does not include a permission
-to use the Brand beyond what this policy allows. Conversely, this policy grants
-no right in the Software.
+`LICENSE` grants rights in software, not in the Brand. BUSL 1.1 states that it
+grants no right in any trademark or logo of the Licensor or its affiliates. A
+permission to use, copy, modify or distribute the Software — including the
+Additional Use Grant in `LICENSE` — does not include a permission to use the
+Brand beyond what this policy allows. Conversely, this policy grants no right in
+the Software, and nothing in it repeats, extends or narrows the software
+licence.
 
 4. PERMITTED USE WITHOUT ASKING
 
@@ -62,9 +66,9 @@ non-misleading references, including:
     integrates with VOLDBASE — for example "uses VOLDBASE", "built on
     VOLDBASE", "a VOLDBASE experiment definition".
 
-4.3 Redistributing an unmodified copy of the Software under `LICENSE` section
-    4.1(c), keeping its name and notices intact, as long as you do not suggest
-    that you are the project or its maintainer.
+4.3 Redistributing an unmodified copy of the Software as `LICENSE` permits,
+    keeping its name and notices intact, as long as you do not suggest that you
+    are the project or its maintainer.
 
 4.4 Linking to the official repository, or referring to it by URL.
 
@@ -78,7 +82,7 @@ non-misleading references, including:
     identifying the origin of the Software or using the name where no realistic
     alternative exists.
 
-5. NOT PERMITTED WITHOUT PRIOR WRITTEN PERMISSION
+5. BRAND USES REQUIRING PRIOR WRITTEN PERMISSION
 
 5.1 Using the Brand, or anything confusingly similar, as the name or mark of
     your product, service, company, package, organisation, domain name, social
@@ -92,12 +96,12 @@ non-misleading references, including:
     product's mark, where that statement is untrue or misleading.
 
 5.3 Distributing a modified version under the VOLDBASE name, or under a name
-    that suggests it is the official Software. A modified version may be
-    distributed non-commercially only if it is presented under a different name,
-    uses none of the official identity, and says clearly that it is modified,
-    unofficial and not affiliated with the project (`LICENSE` section 4.2).
-    Commercial distribution requires the prior written permission required by
-    `LICENSE` section 5.
+    that suggests it is the official Software. A modified version should be
+    presented under a different name that uses none of the official identity and
+    says clearly that it is modified, unofficial and not affiliated with the
+    project. This clause addresses the Brand only: what the software licence
+    permits for modified versions is set by `LICENSE`, and this policy neither
+    adds to nor narrows it.
 
 5.4 Using a logo, logotype or wordmark, if the project adopts one, as your own
     product's branding, or in a way that suggests your product is the official
@@ -113,8 +117,8 @@ non-misleading references, including:
 
 6. NAMING FORKS AND DERIVATIVES
 
-If you distribute a Modification — which `LICENSE` section 4.2 permits for
-non-commercial use — you must:
+If you distribute a modified version of the Software, this policy requires that
+you:
 
 6.1 give it a different name that does not include "VOLDBASE" or a confusingly
     similar term;
