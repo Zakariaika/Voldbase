@@ -1400,9 +1400,14 @@ the envelope version moved it fails with `storage_unsupported_schema` (decision 
 1), and if the envelope stayed put the entry version is either an undeclared pair
 (`analysis_corrupted`, unless a supported mechanism identifies it as a newer valid
 representation, in which case `analysis_unsupported_schema`) or a declared pair without
-an available validator (`analysis_unsupported_schema`). That ordering is correct and must
-be reported as an
-upgrade instruction, never as corruption. Deleting the derived entries to "downgrade"
+an available validator (`analysis_unsupported_schema`). That ordering is correct. An
+envelope or entry version this reader can identify as newer — because it exceeds the
+reader's known maximum, or because a forward-compatibility signal the reader already
+understands marks it as newer — is reported as an upgrade instruction, not corruption.
+An undeclared pair for which this reader has no supported evidence that it is newer
+remains `analysis_corrupted`; a signal introduced later does not retroactively change
+what an already released reader does. In no case is an unknown pair validated, projected,
+partially read or silently downgraded. Deleting the derived entries to "downgrade"
 the file is not a supported operation: it would be a hand edit of evidence and would
 leave the lineage of a re-created derived entry unverifiable. Whether a build may ever
 read *only* the v1 entries of a migrated document is left open below; this ADR does not
@@ -1458,7 +1463,8 @@ placeholders.
 | D5 | `settings: { maxFiles: "lots", maxTotalBytes: -1, … }` with a recomputed digest | `analysis_corrupted` (today: accepted) | settings validation |
 | D6 | Two entries with the same representation key (`analysisId` + entry version), both otherwise valid | `analysis_corrupted` naming the id, the entry version and both positions (today: last wins silently) | duplicate detection before the `Map` |
 | D7 | Envelope at the assigned envelope version, entries at the assigned entry version — the pair the matrix declares — valid | Loads with no migration and no write | new-version path |
-| D8 | Envelope at the assigned envelope version, one entry at a version the matrix does not pair with it (for example `schemaVersion: 1` when that pair is not declared) | `analysis_corrupted` (the pair is undeclared) | decision 6 row 5 |
+| D8 | Envelope at the assigned envelope version, one entry at a version the matrix does not pair with it (for example `schemaVersion: 1` when that pair is not declared), and no supported mechanism identifies the pair as newer | `analysis_corrupted` (undeclared pair, no supported evidence that it is newer) | decision 6, undeclared-pair rows |
+| D8b | Same as D8, but the entry version exceeds this build's known maximum, or carries a forward-compatibility signal this build already understands | `analysis_unsupported_schema` (an upgrade instruction; the pair is not validated) | decision 6, compatibility-failure rule |
 | D9 | Envelope `schemaVersion: 99` | `storage_unsupported_schema` | envelope check |
 | D10 | Envelope missing, `null`, `"1"`, `1.5` | `analysis_corrupted` | `detectVersion` policy |
 | D11 | Envelope v1 document, all entries valid v1 | A derived representation is appended **in memory** beside each untouched v1 entry without the v1 entry appearing as a second analysis; ids, timestamps and file content preserved; the derived digest differs from the v1 digest; the v1 entry's content and recorded digest are unchanged and still verify; `listByProject` returns one analysis per id; save is not rejected as `analysis_immutable`; the file is unchanged until a save | steps 1–9 and the representation lookup |
@@ -1531,10 +1537,13 @@ the JavaScript/TypeScript digest freeze
 - **If** the unified schema-evolution decision assigns a compatible version, recording
   Python analyses requires that analysis record version and an envelope whose declared
   compatibility matrix accepts it — the two numbers need not be equal. A v1 build
-  meeting such a file cannot read it: it reports `storage_unsupported_schema` when the
-  envelope version moved and an undeclared-pair or missing-validator error otherwise,
-  never a corruption claim about the evidence. Which numbers those are, and which pair
-  is declared, remain deferred (decision 5); this ADR allocates none.
+  meeting such a file cannot read it. When the envelope version moved it reports
+  `storage_unsupported_schema`; when the envelope is supported and the pair is declared
+  but its validator is unavailable, or the pair is undeclared but this reader can
+  already identify it as newer, it reports `analysis_unsupported_schema`; an undeclared
+  pair with no supported evidence that it is newer is `analysis_corrupted`. In no case
+  is the evidence treated as editable or silently downgraded. Which numbers those are,
+  and which pair is declared, remain deferred (decision 5); this ADR allocates none.
 - **If that decision assigns no new version**, v1 remains the only recorded format and
   the only declared pair is `(v1, v1)`. Python's `python` language value,
   `unresolved-root` and `ambiguous` are then not recordable at all, the migration in
@@ -1552,12 +1561,17 @@ the JavaScript/TypeScript digest freeze
 - The analysis document roughly doubles in size for migrated analyses, because both
   representations are stored. That is the accepted cost of keeping the original
   verifiable; compaction is not authorized by this ADR (see Compatibility).
-- A document containing a derived representation is not readable by a v1 build, which
-  reports an upgrade instruction rather than corruption. The original v1 entries remain
-  in the file, but reading only them is not a supported downgrade.
+- A document containing a derived representation is not readable by a v1 build. It
+  reports `storage_unsupported_schema` if the envelope version moved,
+  `analysis_unsupported_schema` if the pair is declared without an available validator
+  or is undeclared but identifiable as newer by a mechanism this reader already
+  supports, and `analysis_corrupted` for an undeclared pair with no such evidence. The
+  original v1 entries remain in the file, but reading only them is not a supported
+  downgrade.
 - The analysis document gains a stricter read path: settings counters are validated,
-  duplicate representation keys are refused, lineage records must resolve, and unknown
-  entry versions stop being reported as corruption. A previously "readable" hand-edited file may now be refused; that is the
+  duplicate representation keys are refused, lineage records must resolve, and entry
+  versions this build can already identify as newer stop being reported as corruption.
+  A previously "readable" hand-edited file may now be refused; that is the
   intended direction.
 - Python adds a second parser generation to the recorded `analyzerVersion`. A change in
   grammar or runtime version changes what is extracted, which is why the version is part
