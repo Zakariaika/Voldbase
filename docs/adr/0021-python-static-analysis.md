@@ -516,9 +516,16 @@ assigned version, no pair beyond `(v1, v1)`, and reads behave as v1 reads do tod
    support stops here with `storage_unsupported_schema`; no entry version, pair,
    validator or digest is inspected afterwards.
 2. Look the (envelope, entry) pair up in the **declared compatibility matrix**. An
-   entry version that is missing, not an integer, or paired with this envelope without
-   being declared there stops here with `analysis_corrupted`. Version equality is not
-   the rule; the matrix is, and a declared pair's two numbers may differ.
+   entry version that is missing or not an integer stops here with
+   `analysis_corrupted`. A pair that is absent from the matrix is classified by
+   decision 6: if no supported mechanism (numeric version ordering beyond this build's
+   known maximum, or a forward-compatibility signal this build already understands)
+   identifies it as a newer valid representation, it stops here with
+   `analysis_corrupted`; if one does, it stops here with
+   `analysis_unsupported_schema`, before any structural or semantic validation,
+   projection, partial read or digest processing. A declared pair continues to step 3,
+   where validator availability is checked. Version equality is not the rule; the
+   matrix is, and a declared pair's two numbers may differ.
 3. Check that every validator the declared read path requires is available in this
    build, before any structural or semantic validation, digest work or migration
    begins. A (v1, v1) entry requires both the frozen v1 validator and the validator
