@@ -57,9 +57,11 @@ software licence.
 
 This policy is therefore not a licence condition. It does not require a licence
 file, notice or attribution as a condition of copying, modifying or
-distributing the Software, and it adds no distribution term. Where `LICENSE` or
-`NOTICE` requires a notice to be preserved, that requirement comes from the
-software licence, not from this policy.
+distributing the Software, and it adds no distribution term. Where the licence
+governing your copy requires a notice to be preserved, that requirement comes
+from that licence, to the extent it expressly imposes it — not from this policy,
+and not from `NOTICE`, which is informational and is not a source of licence
+conditions.
 
 4. PERMITTED USE WITHOUT ASKING
 
@@ -136,23 +138,25 @@ asks that you:
 6.2 state clearly, in the distribution and in its documentation, that it is a
     modified version and that it is not affiliated with or endorsed by the
     VOLDBASE project;
-6.3 preserve the applicable copyright, licence and origin notices — a duty that
-    arises from the licence governing your copy (`LICENSE`, together with the
-    notice obligations in `NOTICE`), not from this policy. As a brand matter,
-    this policy asks only that you do not remove, obscure or alter those notices
-    in a way that misstates the origin of the Software or suggests endorsement;
+6.3 preserve the applicable copyright, licence and origin notices to the extent
+    the licence governing your copy expressly requires it (`LICENSE` is the
+    source of that duty; `NOTICE` is informational and imposes none of its own),
+    not because this policy asks. As a brand matter, this policy asks only that
+    you do not remove, obscure or alter those notices in a way that misstates
+    the origin of the Software or suggests endorsement;
 6.4 not use the project's logo or visual identity as the derivative's branding.
 
 A factual statement of the form "derived from VOLDBASE" is permitted and
 encouraged. Truthful statements that a fork exists, what it changes, and why,
 are permitted.
 
-Nothing in this section is a software-licence condition. Where `LICENSE` permits
-an act, this policy does not make it conditional on a naming or notice
-requirement: it addresses the Brand, and it is drafted so as to create no
-additional restriction on the rights the software licence grants. Whether a
-court would read a brand policy as ever affecting a licence right is not decided
-here and is listed among the open questions in `NOTICE` section 8.
+Nothing in this section is a software-licence condition, and none of it obliges
+you to retain `NOTICE`. Where `LICENSE` permits an act, this policy does not make
+it conditional on a naming or notice requirement: it addresses the Brand, and it
+is drafted so as to create no additional restriction on the rights the software
+licence grants. Whether a court would read a brand policy as ever affecting a
+licence right is not decided here and is listed among the open questions in
+`NOTICE` section 8.
 
 7. REQUESTING PERMISSION
 

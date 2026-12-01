@@ -682,8 +682,10 @@ available under the GNU General Public License, version 2.0 or any later version
 - [LICENSE](LICENSE) — the standard BUSL 1.1 text with this project's parameters
   (proposed in this pull request, not legally reviewed)
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how contributions are licensed
-- [NOTICE](NOTICE) — copyright, third-party components, licensing history and
-  current product-scope statements
+- [NOTICE](NOTICE) — informational: copyright, third-party components,
+  licensing history, product-scope statements, and which licences do or do not
+  require the file to be kept. It is not a licence and imposes no condition of
+  its own
 - [TRADEMARKS.md](TRADEMARKS.md) — name, logo and brand-use rules
 
 The proposed licence is a draft: it has not been reviewed by a lawyer and is not
