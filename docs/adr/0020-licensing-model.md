@@ -28,12 +28,14 @@ SPDX. The licensor fills in only the Licensor, the Licensed Work, an Additional
 Use Grant, a Change Date and a Change License, and covenants not to modify the
 text in any other way.
 
-The repository has had no legal review, and the Licensor is a minor. The
-copyright holder line is restated as the person's name, the owner having
-confirmed that the GitHub handle "Zakariaika" and Taqiyeddin Maatlia are the
-same person, so no separate author and no transfer of copyright is involved. A
-final licence cannot honestly be claimed yet, and the documents must not pretend
-otherwise.
+The repository has had no legal review, and this ADR draws no conclusion about
+enforceability. An earlier draft of this ADR described the Licensor as a minor;
+that statement was incorrect and is withdrawn, and no guardian-participation
+requirement is asserted. The copyright holder line is restated as the person's
+name, the owner having confirmed that the GitHub handle "Zakariaika" and
+Taqiyeddin Maatlia are the same person, so no separate author and no transfer of
+copyright is involved. A final licence cannot honestly be claimed yet, and the
+documents must not pretend otherwise.
 
 ## Decision
 
@@ -157,12 +159,13 @@ otherwise.
     is not presented as legally sufficient.
 
 13. **Do not declare the licence final.** This ADR stays **Proposed**. The
-    Licensor is a minor, and the copyright and contracting position must be
-    reviewed with the appropriate parent or guardian and qualified legal counsel
-    before the licence is treated as binding or published as final. Until then,
-    the documents say exactly what has not been reviewed, and they distinguish
-    the proposed BUSL 1.1 text from the licence currently in force on `main`
-    (the bespoke `0.4-draft`) and from the MIT terms of earlier copies. No
+    copyright and contracting position must be assessed under applicable law by
+    qualified legal counsel before the licence is treated as binding or
+    published as final; no guardian-participation requirement is asserted here.
+    Until then, the documents say exactly what has not been reviewed, and they
+    distinguish the proposed BUSL 1.1 text from the licence currently in force
+    on `main` (the bespoke `0.4-draft`) and from the MIT terms of earlier
+    copies. No
     document describes BUSL 1.1 as effective for `main` before this change is
     merged, and ADR-0001 decision 5 is not marked superseded while this ADR is
     Proposed.
@@ -214,7 +217,8 @@ otherwise.
   format or execution capability is touched by this decision.
 - **The draft is not a control.** Nothing here prevents copying, and an
   unreviewed licence gives weaker protection than a reviewed one. Legal review,
-  including the minor-Licensor question, is the next step, not an optional one.
+  including enforceability, governing law and the contractual requirements of
+  the grant, is the next step, not an optional one.
 
 ## Alternatives considered
 
@@ -249,11 +253,11 @@ otherwise.
   asserting a relicensing right the record does not support would be a false
   claim.
 - **Invent a CLA to recover relicensing flexibility.** Rejected: it would not be
-  legally reviewed, the Licensor is a minor, and a drafted CLA presented as
-  operative is exactly the overreach this ADR removes.
+  legally reviewed, and a drafted CLA presented as operative is exactly the
+  overreach this ADR removes.
 - **Mark this ADR Accepted and publish the licence as final.** Rejected as
-  dishonest: there has been no legal review, and the Licensor's capacity to
-  contract is unresolved.
+  dishonest: there has been no legal review, and no conclusion about
+  enforceability or contractual formalities has been reached.
 - **Rewrite or delete ADR-0001, or rewrite `LICENSE` history so earlier periods
   disappear.** Rejected: accepted ADRs are immutable and prior grants cannot be
   withdrawn by editing the current file; the record of what was distributed

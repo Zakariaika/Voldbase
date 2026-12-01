@@ -689,9 +689,10 @@ available under the GNU General Public License, version 2.0 or any later version
 - [TRADEMARKS.md](TRADEMARKS.md) — name, logo and brand-use rules
 
 The proposed licence is a draft: it has not been reviewed by a lawyer and is not
-a claim of enforceability in any jurisdiction. The Licensor is a minor, and the
-copyright and contracting position needs review with a parent or guardian and
-qualified legal counsel before the licence is treated as binding. The decision
+a claim of enforceability in any jurisdiction. Any question about its
+enforceability, governing law or contractual requirements must be assessed under
+applicable law by qualified legal counsel before the licence is treated as
+binding; no guardian-participation requirement is asserted. The decision
 and its open questions are recorded in
 [ADR-0020](docs/adr/0020-licensing-model.md), which remains **Proposed**. Its
 status, and the licensing history in `NOTICE` section 3, are the record of what

@@ -122,10 +122,12 @@ versions.
 
 **Draft and review status.** This licensing transition is a proposed draft. It
 has not been reviewed or approved by a lawyer, and it is not a claim that its
-terms are enforceable in any jurisdiction. The Licensor is a minor; the copyright
-and contracting position must be reviewed with the appropriate parent or guardian
-and qualified legal counsel before this licence is relied on as a binding
-publication. See section 8.
+terms are enforceable in any jurisdiction. An earlier draft of this file
+described the Licensor as a minor; that statement was incorrect and is
+withdrawn. Any remaining question about enforceability, governing law or
+contractual requirements must be assessed under applicable law by qualified
+legal counsel before this licence is relied on as a binding publication, and no
+guardian-participation requirement is asserted here. See section 8.
 
 3. LICENSING HISTORY AND BOUNDARIES
 
@@ -341,12 +343,13 @@ guessing:
 - **Legal review of the transition as a whole.** Whether BUSL 1.1 with this
   Additional Use Grant is enforceable, and whether it achieves the intended
   policy, has not been reviewed by a lawyer.
-- **The Licensor is a minor.** The copyright and contracting position — capacity
-  to grant a licence or a commercial licence, whether a parent or guardian must
-  be a party, and the effect of any right to disaffirm — must be reviewed with
-  the appropriate parent or guardian and qualified legal counsel before this
-  licence is published or relied on as binding. This document does not represent
-  that the licence is approved for binding publication.
+- **Contractual requirements of the Licensor's grant.** Whether any formality —
+  signature, writing, or another requirement of applicable law — must be
+  satisfied for this licence, or for a commercial licence, to bind the Licensor,
+  and which governing law applies, must be assessed under applicable law by
+  qualified legal counsel before this licence is published or relied on as
+  binding. This document does not represent that the licence is approved for
+  binding publication, and it asserts no guardian-participation requirement.
 - **Covenant 2 compliance of the Additional Use Grant.** The grant is drafted as
   a limited permission whose scope excludes hosted or managed services,
   standalone resale, embedding in a competing product and third-party
@@ -376,8 +379,9 @@ guessing:
   the Apache-2.0 component, needs counsel's confirmation.
 - **Commercial licensing channel.** BUSL 1.1 requires a commercial licence for
   production use outside the Additional Use Grant. No written commercial licence
-  process, price, term or agreement exists yet, and the Licensor's capacity to
-  grant one is part of the minor-Licensor question above.
+  process, price, term or agreement exists yet, and whether the Licensor may
+  grant one, and in what form, is unresolved and part of the contractual-review
+  question above.
 - **Contribution rights.** No contributor agreement exists. If an external
   contribution is ever merged, what permission is needed to distribute it under
   BUSL 1.1, and whether the project may relicense it under GPL-2.0-or-later or

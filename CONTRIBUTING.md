@@ -77,9 +77,8 @@ place with the copyright holder.
 This is a documented contribution policy, not a legal conclusion. It has not
 been reviewed by a lawyer, and the licensing documents it refers to are a
 proposed draft: the transition to BUSL 1.1 is proposed in an unmerged pull
-request and is not yet in force on `main`, the Licensor is a minor, and the
-copyright and contracting position must be reviewed with the appropriate parent
-or guardian and qualified legal counsel before the licence is treated as
-binding. If you need certainty
-before contributing, ask through the repository owner account on GitHub
-(github.com/Zakariaika) first.
+request and is not yet in force on `main`. The copyright and contracting
+position must be assessed under applicable law by qualified legal counsel before
+the licence is treated as binding. No guardian-participation requirement is
+asserted here. If you need certainty before contributing, ask through the
+repository owner account on GitHub (github.com/Zakariaika) first.
