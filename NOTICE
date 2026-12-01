@@ -24,11 +24,20 @@ owner intends to use from this point on.
 
 2. LICENSE STATUS
 
-VOLDBASE is distributed under the **Business Source License 1.1** ("BUSL 1.1"),
-whose text is reproduced in `LICENSE`. BUSL 1.1 is not an open-source licence.
-It permits copying, modification, derivative works, redistribution and
-non-production use, and it converts the Licence into the Change License on the
-Change Date. The `LICENSE` file contains the standard BUSL 1.1 text, unmodified
+**Effective status.** The licence text described here is proposed, not in force
+on `main`. `main` currently distributes VOLDBASE under the retired bespoke
+VOLDBASE Source-Available License (`0.4-draft`) introduced at
+`2b31d97589d5af7b4c7e7925b725e7bd53c1c2e9`. The **Business Source License 1.1**
+("BUSL 1.1") is proposed in an unmerged Draft pull request and takes effect for
+`main` only when that change is merged; its boundary commit is recorded in
+section 3 once it exists. Until then, no version on `main` is distributed under
+BUSL 1.1.
+
+As proposed, VOLDBASE would be distributed under the **Business Source License
+1.1** ("BUSL 1.1"), whose text is reproduced in `LICENSE`. BUSL 1.1 is not an
+open-source licence. It permits copying, modification, derivative works,
+redistribution and non-production use, and it converts the Licence into the
+Change License on the Change Date. The `LICENSE` file contains the standard BUSL 1.1 text, unmodified
 apart from its Parameters block, which is the only part a licensor fills in
 (Covenants of Licensor, paragraph 4). No project-specific term has been added to
 the licence text; project statements live in this NOTICE, `CONTRIBUTING.md` and
@@ -262,11 +271,18 @@ notice, not marketing:
 
 7. TRADEMARKS
 
-The VOLDBASE name, logo and visual identity are not licensed by `LICENSE`; BUSL
-1.1 states that it grants no right in any trademark or logo of the Licensor or
-its affiliates. See `TRADEMARKS.md` for permitted and prohibited uses. That
-policy is separate from the software licence: it grants no right in the Software
-and does not repeat or extend the licence terms.
+The VOLDBASE name, logo and visual identity are not licensed by `LICENSE`; the
+BUSL 1.1 text states that it grants no right in any trademark or logo of the
+Licensor or its affiliates. See `TRADEMARKS.md` for permitted and prohibited
+uses. That policy is separate from the software licence: it grants no right in
+the Software, it does not repeat or extend the licence terms, and it imposes no
+condition on copying, modifying or distributing the Software.
+
+Where this NOTICE or `LICENSE` requires a copyright, licence or origin notice to
+be preserved, that duty comes from the software licence that governs your copy —
+not from `TRADEMARKS.md`. The brand policy addresses only how the Brand is used,
+including the use of notices in a way that misstates origin or suggests
+endorsement.
 
 8. OPEN QUESTIONS FOR LEGAL REVIEW
 

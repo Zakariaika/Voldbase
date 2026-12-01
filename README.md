@@ -439,7 +439,7 @@ Further reading:
 ├── tests/                       # Node test runner suites
 ├── .github/workflows/ci.yml     # Typecheck + build + tests on every PR
 ├── .env.example                 # Documented configuration surface
-├── LICENSE                      # Business Source License 1.1 (BUSL 1.1)
+├── LICENSE                      # Business Source License 1.1 (proposed)
 ├── CONTRIBUTING.md              # Contribution terms and consent procedure
 ├── NOTICE                       # Copyright, third-party and scope notices
 └── TRADEMARKS.md                # Name, logo and brand-use policy
@@ -647,8 +647,19 @@ remains out of sequence, not an optimisation.
 
 ## License
 
-VOLDBASE is **source-available, not open source**. It is distributed under the
-[Business Source License 1.1](LICENSE) (BUSL 1.1). BUSL 1.1 permits copying,
+**Status: proposed, not yet in force on `main`.** `main` currently distributes
+VOLDBASE under the retired bespoke VOLDBASE Source-Available License
+(`0.4-draft`), introduced at `2b31d97` (2026-11-19). This pull request proposes
+replacing that text with the [Business Source License 1.1](LICENSE) (BUSL 1.1);
+BUSL 1.1 governs `main` only once this change is merged. Every commit up to and
+including `1768aad` (2026-11-18) was distributed under the MIT License and
+remains available under MIT for anyone who obtained it; the repository has no
+tags and no releases. `NOTICE` section 3 records all three periods and states
+that the BUSL 1.1 boundary commit will be recorded only after this change is
+merged into `main`. No change is retroactive.
+
+**What the proposed licence says.** As proposed, VOLDBASE would be
+**source-available, not open source**, under BUSL 1.1. BUSL 1.1 permits copying,
 modification, derivative works, redistribution and non-production use.
 Production use is permitted only within the Additional Use Grant in `LICENSE`:
 
@@ -669,20 +680,17 @@ licence, or any earlier Change Date for that version — that version becomes
 available under the GNU General Public License, version 2.0 or any later version.
 
 - [LICENSE](LICENSE) — the standard BUSL 1.1 text with this project's parameters
-  (draft, not legally reviewed)
+  (proposed in this pull request, not legally reviewed)
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how contributions are licensed
 - [NOTICE](NOTICE) — copyright, third-party components, licensing history and
   current product-scope statements
 - [TRADEMARKS.md](TRADEMARKS.md) — name, logo and brand-use rules
 
-The licence is a proposed draft: it has not been reviewed by a lawyer and is not
+The proposed licence is a draft: it has not been reviewed by a lawyer and is not
 a claim of enforceability in any jurisdiction. The Licensor is a minor, and the
 copyright and contracting position needs review with a parent or guardian and
-qualified legal counsel before the licence is treated as binding. Every commit on
-`main` up to and including `1768aad` (2026-11-18) was distributed under the MIT
-License and remains available under MIT for anyone who obtained it; the
-repository has no tags and no releases. The retired source-available draft began
-at `2b31d97` (2026-11-19). `NOTICE` section 3 records both boundaries and states
-that the BUSL 1.1 boundary commit will be recorded only after this change is
-merged into `main`. Neither change applies retroactively. The decision and its
-open questions are recorded in [ADR-0020](docs/adr/0020-licensing-model.md).
+qualified legal counsel before the licence is treated as binding. The decision
+and its open questions are recorded in
+[ADR-0020](docs/adr/0020-licensing-model.md), which remains **Proposed**. Its
+status, and the licensing history in `NOTICE` section 3, are the record of what
+is proposed and what is currently in force.

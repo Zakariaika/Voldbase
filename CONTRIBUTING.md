@@ -1,16 +1,22 @@
 # Contributing to VOLDBASE
 
-VOLDBASE is distributed under the Business Source License 1.1 (BUSL 1.1). It is
-source-available, not open source. Read [`LICENSE`](LICENSE) first; it is the
-only document that grants a right in the Software, and this page does not
-replace it.
+**Licensing status.** This branch proposes distributing VOLDBASE under the
+Business Source License 1.1 (BUSL 1.1), which is source-available and not open
+source. BUSL 1.1 is not yet in force on `main`: `main` currently carries the
+retired bespoke VOLDBASE Source-Available License (`0.4-draft`), and the
+proposed text applies only once this change is merged. Read [`LICENSE`](LICENSE)
+first; it is the only document that grants a right in the Software, and this
+page does not replace it.
 
 ## What a contribution licenses
 
 When you submit a contribution, you license it to be distributed as part of
-VOLDBASE under the project's `LICENSE` (BUSL 1.1). Recipients of VOLDBASE
-receive their rights from that licence, and on the Change Date those rights
-become the Change License rights (GPL-2.0-or-later) for that version.
+VOLDBASE under the project's `LICENSE` as that file stands when the
+contribution is distributed: the proposed BUSL 1.1 once this branch is merged
+into `main`, and the bespoke draft that `main` currently carries until then.
+Recipients of VOLDBASE receive their rights from that licence; under the
+proposed BUSL 1.1 text, on each version's Change Date those rights become the
+Change License rights (GPL-2.0-or-later) for that version.
 
 That is the whole of it:
 
@@ -70,8 +76,10 @@ place with the copyright holder.
 
 This is a documented contribution policy, not a legal conclusion. It has not
 been reviewed by a lawyer, and the licensing documents it refers to are a
-proposed draft: the Licensor is a minor, and the copyright and contracting
-position must be reviewed with the appropriate parent or guardian and qualified
-legal counsel before the licence is treated as binding. If you need certainty
+proposed draft: the transition to BUSL 1.1 is proposed in an unmerged pull
+request and is not yet in force on `main`, the Licensor is a minor, and the
+copyright and contracting position must be reviewed with the appropriate parent
+or guardian and qualified legal counsel before the licence is treated as
+binding. If you need certainty
 before contributing, ask through the repository owner account on GitHub
 (github.com/Zakariaika) first.

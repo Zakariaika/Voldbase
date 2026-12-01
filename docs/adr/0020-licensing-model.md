@@ -2,7 +2,8 @@
 
 - Status: Proposed (draft licensing documents; legal review required before this is treated as final or binding)
 - Date: 2026-11-19, revised 2026-11-30 to adopt BUSL 1.1
-- Supersedes: [0001](0001-product-scope.md), decision 5 (licensing only)
+- Proposes to supersede on acceptance: [0001](0001-product-scope.md), decision 5 (licensing only). Until this ADR is accepted, ADR-0001 remains Accepted with all five decisions, and decision 5 (V0.1 is MIT) remains the decision in force.
+- Not yet in force: this decision is proposed by an unmerged Draft pull request and does not describe the licence currently distributed from `main`, which still carries the bespoke `0.4-draft`.
 
 ## Context
 
@@ -152,7 +153,12 @@ otherwise.
     Licensor is a minor, and the copyright and contracting position must be
     reviewed with the appropriate parent or guardian and qualified legal counsel
     before the licence is treated as binding or published as final. Until then,
-    the documents say exactly what has not been reviewed.
+    the documents say exactly what has not been reviewed, and they distinguish
+    the proposed BUSL 1.1 text from the licence currently in force on `main`
+    (the bespoke `0.4-draft`) and from the MIT terms of earlier copies. No
+    document describes BUSL 1.1 as effective for `main` before this change is
+    merged, and ADR-0001 decision 5 is not marked superseded while this ADR is
+    Proposed.
 
 14. **Leave PR #25 open and record the overlap.** PR #25 proposes to record the
     bespoke boundary commit in the same four files this decision rewrites. It is
@@ -162,8 +168,10 @@ otherwise.
 
 ## Consequences
 
-- **The project is source-available, not open source.** BUSL 1.1 says so
-  itself, and the README, NOTICE and ADR index must not claim otherwise. The
+- **Once accepted and merged, the project is source-available, not open
+  source.** BUSL 1.1 says so itself, and the README, NOTICE and ADR index must
+  not claim otherwise — including before this decision takes effect, when the
+  documents must describe BUSL 1.1 as proposed. The
   licence becomes GPL-2.0-or-later for each version on that version's Change
   Date.
 - **Internal commercial use is now permitted.** The bespoke draft required

@@ -1,7 +1,9 @@
 VOLDBASE — TRADEMARK AND BRAND USE POLICY
 
 Status: draft, 2026-11-19; revised 2026-11-30 to align with the Business Source
-License 1.1. This policy is part of the licensing documentation but
+License 1.1; revised 2026-12-01 to state the separation between the proposed
+software licence and this brand policy. This policy is part of the licensing
+documentation but
 is not itself a trademark licence. It has not been reviewed by a lawyer. It does
 not state that any mark is registered, and it does not claim rights beyond those
 that actually exist.
@@ -45,13 +47,19 @@ or owned exclusively, and it does not describe the scope of any such right.
 
 3. RELATION TO THE LICENCE
 
-`LICENSE` grants rights in software, not in the Brand. BUSL 1.1 states that it
-grants no right in any trademark or logo of the Licensor or its affiliates. A
-permission to use, copy, modify or distribute the Software — including the
-Additional Use Grant in `LICENSE` — does not include a permission to use the
-Brand beyond what this policy allows. Conversely, this policy grants no right in
-the Software, and nothing in it repeats, extends or narrows the software
-licence.
+`LICENSE` grants rights in software, not in the Brand. The BUSL 1.1 text states
+that it grants no right in any trademark or logo of the Licensor or its
+affiliates. A permission to use, copy, modify or distribute the Software —
+including the Additional Use Grant in `LICENSE` — does not include a permission
+to use the Brand beyond what this policy allows. Conversely, this policy grants
+no right in the Software, and nothing in it repeats, extends or narrows the
+software licence.
+
+This policy is therefore not a licence condition. It does not require a licence
+file, notice or attribution as a condition of copying, modifying or
+distributing the Software, and it adds no distribution term. Where `LICENSE` or
+`NOTICE` requires a notice to be preserved, that requirement comes from the
+software licence, not from this policy.
 
 4. PERMITTED USE WITHOUT ASKING
 
@@ -117,20 +125,34 @@ non-misleading references, including:
 
 6. NAMING FORKS AND DERIVATIVES
 
-If you distribute a modified version of the Software, this policy requires that
-you:
+If you distribute a modified version of the Software, the software licence alone
+decides what you may do with the code. This section speaks only to naming and
+branding, and it is not a condition of that licence. For the Brand, this policy
+asks that you:
 
 6.1 give it a different name that does not include "VOLDBASE" or a confusingly
-    similar term;
+    similar term, where the name would otherwise suggest that it is the official
+    Software;
 6.2 state clearly, in the distribution and in its documentation, that it is a
     modified version and that it is not affiliated with or endorsed by the
     VOLDBASE project;
-6.3 keep the copyright notices, `LICENSE`, `NOTICE` and this policy intact;
+6.3 preserve the applicable copyright, licence and origin notices — a duty that
+    arises from the licence governing your copy (`LICENSE`, together with the
+    notice obligations in `NOTICE`), not from this policy. As a brand matter,
+    this policy asks only that you do not remove, obscure or alter those notices
+    in a way that misstates the origin of the Software or suggests endorsement;
 6.4 not use the project's logo or visual identity as the derivative's branding.
 
 A factual statement of the form "derived from VOLDBASE" is permitted and
 encouraged. Truthful statements that a fork exists, what it changes, and why,
 are permitted.
+
+Nothing in this section is a software-licence condition. Where `LICENSE` permits
+an act, this policy does not make it conditional on a naming or notice
+requirement: it addresses the Brand, and it is drafted so as to create no
+additional restriction on the rights the software licence grants. Whether a
+court would read a brand policy as ever affecting a licence right is not decided
+here and is listed among the open questions in `NOTICE` section 8.
 
 7. REQUESTING PERMISSION
 
