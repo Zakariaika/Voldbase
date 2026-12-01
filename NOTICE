@@ -209,27 +209,47 @@ the Change License does not reach a component that is governed by its own terms.
 
 5. CONTRIBUTORS AND RIGHTS
 
-**What the repository history shows.** Every commit on `main` at the time of this
-transition is authored by the repository owner's account (`Zakariaika`, confirmed
-to be Taqiyeddin Maatlia) or is a merge or squash commit applied by GitHub for a
-pull request authored by that account. Some commits name an automated coding
-agent (`Codebuff <noreply@codebuff.com>`) as co-author; that agent acted on the
-owner's instructions and holds no copyright. No commit is authored by a person
-other than the owner, and no external contribution has been merged.
+**What the repository history records.** At the `main` head this draft was
+written against (`91ac286`), `main` holds 42 commits. Git metadata attributes 41
+of them to the repository owner's account (`Zakariaika
+<59582267+Zakariaika@users.noreply.github.com>`, confirmed by the owner to be
+Taqiyeddin Maatlia). It attributes one to an automated coding agent:
+`4c8a8b709a4cdae5669bfdfd771dde5674eceb0e` ("docs(adr): publish ADR-0021 for
+Python static analysis"), whose Git author and committer are `Codebuff
+<noreply@codebuff.com>` and which GitHub attributes to the `codebuff-team`
+account. It reached `main` through PR #26, merged as `440002a`.
 
-**What has not been established.** A Git author field, an account name, a
-co-author trailer or the use of an automated coding tool is not proof of
-authorship, of copyright ownership or of the scope of anyone's rights, and this
-NOTICE does not treat it as such. No contributor licence agreement, copyright
+Eighteen commits carry a `Co-authored-by:` trailer naming an automated agent:
+fourteen `Codebuff <noreply@codebuff.com>`, one `Codebuff
+<codebuff@users.noreply.github.com>`, one `Buffy <noreply@codebuff.com>` and two
+`github-actions[bot]`. Commit provenance is also mixed in another way:
+thirty-four commits were committed by `GitHub <noreply@github.com>` as squash or
+merge commits for pull requests, seven by the owner's account and one by
+`Codebuff`; three of the 42 are "Merge pull request" commits (#1, #26 and #27).
+No commit names any other person as author or co-author, and no contribution
+from outside this repository has been merged.
+
+**What that metadata does not establish.** A Git author or committer field, an
+account name, a co-author trailer or the use of an automated coding tool is not
+by itself proof of legal authorship, of copyright ownership or of the scope of
+anyone's rights, and this NOTICE does not treat it as such. In particular it does
+not claim that the automated agent holds no copyright, it does not claim that
+the owner automatically owns output produced with that tool, and it does not
+identify any person or organisation as the owner of that material. Whether
+copyright subsists in AI-assisted output, who holds it and on what basis, is
+unsettled and is listed under "Open questions".
+
+**What follows from that.** No contributor licence agreement, copyright
 assignment or signed contribution terms exist in this repository, and no
 recorded contributor consent statement was ever obtained. Earlier documents
-described a consent procedure; no contribution ever went through it.
-
-**What follows from that.** No third party is known to hold copyright in the
-contents of this repository, and no permission from a third-party contributor is
-recorded here. Equally, the project does not claim any right over a contribution
-that does not exist, and this NOTICE does not assert that contributors have
-granted a relicensing right. In particular:
+described a consent procedure; no contribution ever went through it. The absence
+of those instruments is a fact about this repository's records. It is not a
+finding about ownership of AI-assisted output, which this NOTICE leaves open.
+No third-party contributor is known to hold copyright in the contents of this
+repository, and no permission from a third-party contributor is recorded here.
+Equally, the project does not claim any right over a contribution that does not
+exist, and this NOTICE does not assert that contributors have granted a
+relicensing right. In particular:
 
 - copyright ownership is not claimed over any third-party work;
 - permission to distribute a contribution under BUSL 1.1 is not recorded, because
@@ -379,6 +399,13 @@ guessing:
 - **Whether any prose, algorithm, design element or AI-assisted output in the
   repository reproduces or adapts protected third-party material**, and whether
   any dependency, tool or asset imposes notice obligations beyond section 4.
+- **Authorship and ownership of AI-assisted output.** One commit on `main` is
+  authored by an automated coding agent's account and eighteen name an agent as
+  co-author, as section 5 records. Whether copyright subsists in what those
+  commits produced, who holds it, whether anything in this repository licenses
+  or transfers it, and what the `Copyright (c) 2026 Taqiyeddin Maatlia` line
+  should say in consequence, are not settled by the available records. This
+  NOTICE refers them to counsel and takes no position on them.
 - **Whether the name and logo have any registered or common-law trademark
   status.**
 

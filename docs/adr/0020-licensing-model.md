@@ -119,7 +119,14 @@ otherwise.
    no CLA is invented, and any broader right — relicensing under GPL-2.0-or-later
    beyond what distributing under BUSL 1.1 already implies, or separate
    commercial licensing — would need a separate written agreement that does not
-   exist and is recorded as an open question.
+   exist and is recorded as an open question. The provenance recorded in
+   `NOTICE` section 5 is part of that position: one commit on `main` is authored
+   by an automated coding agent's GitHub account (`codebuff-team`) and eighteen
+   carry an agent as co-author, so this ADR does not describe every commit as
+   authored by the owner's account. Git metadata is not treated here as proof of
+   legal authorship or of ownership. Whether copyright subsists in AI-assisted
+   output, and who holds it, is left open; this ADR asserts neither that the
+   agent holds no copyright nor that the owner automatically owns that output.
 
 10. **Preserve the historical boundaries without claiming retroactivity.** The
     MIT side is verified: `5aee287` through `1768aad`, inclusive, with an
