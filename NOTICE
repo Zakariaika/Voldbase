@@ -1,12 +1,13 @@
 VOLDBASE — NOTICE
 
-This NOTICE is informational. It is not a licence, it grants no permission in
-the Software, and it does not by itself impose a condition on copying,
-modifying or distributing the Software — including any obligation to keep or
-redistribute this file. Read `LICENSE` first.
+This NOTICE is informational. It is not a licence, and it grants no permission in
+the Software. It is not drafted to impose a condition on copying, modifying or
+distributing the Software, including an obligation to keep or redistribute this
+file, and nothing in it asserts such a condition. Read `LICENSE` first.
 
-Whether a copy must carry this file is decided only by the licence that governs
-that copy, and only to the extent that licence expressly says so:
+Whether a copy must carry this file is a question about the licence that governs
+that copy. The licence texts impose the obligations below, and each applies to a
+copy only to the extent that its text expressly says so:
 
 - **Copies under the MIT License** (initial commit `5aee287` through
   `1768aad`): the MIT text requires the copyright notice and the permission
@@ -19,16 +20,18 @@ that copy, and only to the extent that licence expressly says so:
   preserved in this record and is not withdrawn, narrowed or applied to any
   other copy by this transition; the `NOTICE` text it refers to is the one
   distributed with the copy, which this file does not rewrite.
-- **Copies under the proposed BUSL 1.1 text**: the canonical terms require that
-  you "conspicuously display this License on each original or modified copy of
-  the Licensed Work", and say nothing about `NOTICE`, about the copyright line
-  below, or about any other file. They therefore create no obligation to retain
-  or redistribute this file. Keeping it is a **request** for provenance, not a
-  condition of the licence.
+- **Copies under the proposed BUSL 1.1 text**: the canonical BUSL 1.1 text
+  requires that you "conspicuously display this License on each original or
+  modified copy of the Licensed Work". It says nothing about `NOTICE`, about the
+  copyright line below, or about any other file, so the canonical BUSL 1.1 text
+  itself contains no `NOTICE` retention or redistribution condition. Whether this
+  file could have a separate contractual effect is unresolved and is referred to
+  counsel in section 8. Keeping it is a **request** for provenance, not a licence
+  condition.
 
-This NOTICE cannot add to, amend, narrow or override `LICENSE`. Where it appears
-to state a permission or a restriction in the Software that differs from the
-licence governing your copy, that licence governs.
+This NOTICE is not intended to add to, amend, narrow or override `LICENSE`.
+Where it appears to state a permission or a restriction in the Software that
+differs from the licence governing your copy, that licence governs the Software.
 
 1. COPYRIGHT
 
@@ -64,8 +67,8 @@ As proposed, VOLDBASE would be distributed under the **Business Source License
 open-source licence. It permits copying, modification, derivative works,
 redistribution and non-production use, and it converts the Licence into the
 Change License on the Change Date. The `LICENSE` file contains the standard BUSL
-1.1 text, unmodified apart from its Parameters block, which is the only part a licensor fills in
-(Covenants of Licensor, paragraph 4). No project-specific term has been added to
+1.1 text, unmodified apart from its Parameters block, which is the only part a
+licensor fills in (Covenants of Licensor, paragraph 4). No project-specific term has been added to
 the licence text; project statements live in this NOTICE, `CONTRIBUTING.md` and
 `TRADEMARKS.md`, and none of them grants a right in the Software.
 
@@ -361,11 +364,13 @@ guessing:
   offer it under separate commercial terms, is unresolved. This NOTICE does not
   claim those rights.
 - **Whether this NOTICE could create an obligation of its own.** It is drafted
-  as informational and states that it is not a licence condition. Whether a
-  document distributed alongside the Software could ever be read as a separate
-  contractual obligation — particularly for copies governed by BUSL 1.1, whose
-  text requires only that the License itself be conspicuously displayed on each
-  copy — is not settled here and is a question for counsel.
+  as informational and asserts no licence condition. Whether a document
+  distributed alongside the Software could ever be read as a separate
+  contractual obligation — including an obligation to keep this file, and
+  particularly for copies governed by BUSL 1.1, whose canonical text requires
+  only that the License itself be conspicuously displayed on each copy — is not
+  settled here and is a question for counsel. This NOTICE does not assert or
+  deny that possibility; the opening states only what the licence texts impose.
 - **Whether previously distributed copies exist outside this repository** under
   MIT or the bespoke draft, and how a repository or product containing files
   under more than one licence should be labelled.

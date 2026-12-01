@@ -60,8 +60,8 @@ file, notice or attribution as a condition of copying, modifying or
 distributing the Software, and it adds no distribution term. Where the licence
 governing your copy requires a notice to be preserved, that requirement comes
 from that licence, to the extent it expressly imposes it — not from this policy,
-and not from `NOTICE`, which is informational and is not a source of licence
-conditions.
+and not from `NOTICE`, which is informational and states no licence condition of
+its own.
 
 4. PERMITTED USE WITHOUT ASKING
 
@@ -140,10 +140,10 @@ asks that you:
     VOLDBASE project;
 6.3 preserve the applicable copyright, licence and origin notices to the extent
     the licence governing your copy expressly requires it (`LICENSE` is the
-    source of that duty; `NOTICE` is informational and imposes none of its own),
-    not because this policy asks. As a brand matter, this policy asks only that
-    you do not remove, obscure or alter those notices in a way that misstates
-    the origin of the Software or suggests endorsement;
+    source of that duty; `NOTICE` is informational and states no retention
+    condition of its own), not because this policy asks. As a brand matter, this
+    policy asks only that you do not remove, obscure or alter those notices in a
+    way that misstates the origin of the Software or suggests endorsement;
 6.4 not use the project's logo or visual identity as the derivative's branding.
 
 A factual statement of the form "derived from VOLDBASE" is permitted and
