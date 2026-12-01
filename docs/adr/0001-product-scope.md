@@ -1,6 +1,6 @@
 # 0001 — Product scope and result taxonomy
 
-- Status: Superseded by [0020](0020-licensing-model.md) for decision 5 (licensing) only; decisions 1–4 remain Accepted
+- Status: Accepted (decisions 1–4, and decision 5 until a replacement is accepted). Decision 5 is proposed to be superseded by [0020](0020-licensing-model.md) for licensing only; ADR-0020 is still Proposed, so decision 5 remains in force and is not treated as superseded
 - Date: 2026-11-15
 
 ## Context

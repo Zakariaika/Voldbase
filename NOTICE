@@ -1,7 +1,37 @@
 VOLDBASE — NOTICE
 
-This NOTICE is part of the distribution of VOLDBASE. Keep it with every copy.
-It does not replace the license; read `LICENSE` first.
+This NOTICE is informational. It is not a licence, and it grants no permission in
+the Software. It is not drafted to impose a condition on copying, modifying or
+distributing the Software, including an obligation to keep or redistribute this
+file, and nothing in it asserts such a condition. Read `LICENSE` first.
+
+Whether a copy must carry this file is a question about the licence that governs
+that copy. The licence texts impose the obligations below, and each applies to a
+copy only to the extent that its text expressly says so:
+
+- **Copies under the MIT License** (initial commit `5aee287` through
+  `1768aad`): the MIT text requires the copyright notice and the permission
+  notice to be included in all copies or substantial portions of the Software.
+- **Copies under the bespoke `0.4-draft`** (from `2b31d97`): that licence's
+  section 6.1 requires `LICENSE`, `NOTICE` and `TRADEMARKS.md` to be kept with
+  every copy of the Software made or distributed, and sections 4.1(c)(i),
+  4.2(d) and 4.2(f) apply the same requirement to unmodified and modified
+  distributions. That obligation belongs to the copies it governed. It is
+  preserved in this record and is not withdrawn, narrowed or applied to any
+  other copy by this transition; the `NOTICE` text it refers to is the one
+  distributed with the copy, which this file does not rewrite.
+- **Copies under the proposed BUSL 1.1 text**: the canonical BUSL 1.1 text
+  requires that you "conspicuously display this License on each original or
+  modified copy of the Licensed Work". It says nothing about `NOTICE`, about the
+  copyright line below, or about any other file, so the canonical BUSL 1.1 text
+  itself contains no `NOTICE` retention or redistribution condition. Whether this
+  file could have a separate contractual effect is unresolved and is referred to
+  counsel in section 8. Keeping it is a **request** for provenance, not a licence
+  condition.
+
+This NOTICE is not intended to add to, amend, narrow or override `LICENSE`.
+Where it appears to state a permission or a restriction in the Software that
+differs from the licence governing your copy, that licence governs the Software.
 
 1. COPYRIGHT
 
@@ -23,81 +53,140 @@ owner intends to use from this point on.
 
 2. LICENSE STATUS
 
-VOLDBASE is source-available, not open source. It is distributed under the
-VOLDBASE Source-Available License (draft), in `LICENSE`. That license permits
-personal, educational and other non-commercial use, non-commercial
-modification, and non-commercial contributions, and requires prior written
-permission for commercial use (including internal business use), selling,
-sublicensing and commercial distribution. Non-commercial redistribution of
-unmodified copies is permitted, and so is non-commercial distribution of a
-modified version that meets the conditions in `LICENSE` section 4.2: a different
-name, no official identity, a clear unofficial-and-unaffiliated statement,
-preserved notices, and the license texts included for recipients.
+**Effective status.** The licence text described here is proposed, not in force
+on `main`. `main` currently distributes VOLDBASE under the retired bespoke
+VOLDBASE Source-Available License (`0.4-draft`) introduced at
+`2b31d97589d5af7b4c7e7925b725e7bd53c1c2e9`. The **Business Source License 1.1**
+("BUSL 1.1") is proposed in an unmerged Draft pull request and takes effect for
+`main` only when that change is merged; its boundary commit is recorded in
+section 3 once it exists. Until then, no version on `main` is distributed under
+BUSL 1.1.
 
-Non-commercial use is defined in `LICENSE` section 1.3, and `LICENSE` section
-1.8 lists the cases this draft classifies as non-commercial or commercial and
-the cases it deliberately leaves open. An open case should be treated as
-commercial until the Copyright Holder decides otherwise in writing.
+As proposed, VOLDBASE would be distributed under the **Business Source License
+1.1** ("BUSL 1.1"), whose text is reproduced in `LICENSE`. BUSL 1.1 is not an
+open-source licence. It permits copying, modification, derivative works,
+redistribution and non-production use, and it converts the Licence into the
+Change License on the Change Date. The `LICENSE` file contains the standard BUSL
+1.1 text, unmodified apart from its Parameters block, which is the only part a
+licensor fills in (Covenants of Licensor, paragraph 4). No project-specific term has been added to
+the licence text; project statements live in this NOTICE, `CONTRIBUTING.md` and
+`TRADEMARKS.md`, and none of them grants a right in the Software.
 
-The license text is a draft. It has not been reviewed or approved by a lawyer,
-and it is not a claim that its terms are enforceable in any jurisdiction.
+The Parameters filled in `LICENSE` are:
 
-3. PRIOR LICENSING (MIT)
+| Parameter | Value |
+| --- | --- |
+| Licensor | Taqiyeddin Maatlia |
+| Licensed Work | VOLDBASE, the software distributed in this repository, per version |
+| Change License | GNU General Public License, version 2.0 or any later version ("GPL-2.0-or-later") |
+| Change Date | The fourth anniversary of the date the specific version is first publicly distributed under this License; it may vary by version |
+| Additional Use Grant | Limited production use: internal business use and professional consulting (below) |
 
-Versions of this repository distributed before this license was introduced were
-distributed under the MIT License. This change does not retroactively cancel
-those permissions, and it must not be read as doing so:
+**What the licence allows before the Change Date.** BUSL 1.1 permits copying,
+modifying, creating derivative works, redistributing and making non-production
+use of the Licensed Work. Any use that does not comply with the licence requires
+a commercial licence from the Licensor, its affiliated entities or authorised
+resellers, or requires you to stop using the Licensed Work.
 
-- **Earlier versions.** A version distributed under MIT remains available under
-  MIT for anyone who obtained it under MIT. That grant permits commercial use,
-  modification, sublicensing and sale of those copies, and this draft neither
-  withdraws nor narrows it for them.
-- **Future distributions.** A version of the repository that includes this
-  license is offered under this draft, not under MIT. Commercial use of such a
-  version requires prior written permission.
-- **Past use.** This draft does not recharacterise rights already exercised and
-  does not describe past use as unlicensed.
+**What the Additional Use Grant adds.** The Additional Use Grant in `LICENSE`
+adds a limited production-use right, and only the following:
 
-**The boundary, as verified in this repository's history:**
+- **Internal production use.** An organization may use VOLDBASE in production for
+  its own internal business and operational purposes, and its employees and
+  contractors may operate it on its behalf and solely for those purposes.
+- **Professional consulting.** An organization may use VOLDBASE in production to
+  analyze its clients' software projects as part of professional consulting,
+  software engineering, code review or similar professional services, provided
+  the organization operates VOLDBASE itself and provides the professional
+  services or analysis results to its clients. That permission does not give a
+  client any independent right to operate or control VOLDBASE.
 
-| Range | License |
+**What the Additional Use Grant does not extend to.** It grants no production-use
+right for offering VOLDBASE itself as an externally accessible hosted, managed
+or software-as-a-service product; reselling VOLDBASE as a standalone commercial
+product; embedding VOLDBASE in a competing product or third-party service that
+grants independent access to its functionality; or giving third parties
+independent operational control of a VOLDBASE deployment. A production use
+outside the Additional Use Grant needs a commercial licence under BUSL 1.1.
+
+The Additional Use Grant grants no ownership of, and no other rights in, any
+client's source code, data or other intellectual property. What VOLDBASE reports
+about a project is analysis output, not a claim over that project.
+
+**From the Change Date.** On the Change Date for a given version — the fourth
+anniversary of its first public distribution under this License, or any earlier
+Change Date specified for that version — the rights under the Change License
+(GPL-2.0-or-later) replace the rights granted by BUSL 1.1 for that version. BUSL
+1.1 applies separately to each version, and the Change Date may differ between
+versions.
+
+**Draft and review status.** This licensing transition is a proposed draft. It
+has not been reviewed or approved by a lawyer, and it is not a claim that its
+terms are enforceable in any jurisdiction. An earlier draft of this file
+described the Licensor as a minor; that statement was incorrect and is
+withdrawn. Any remaining question about enforceability, governing law or
+contractual requirements must be assessed under applicable law by qualified
+legal counsel before this licence is relied on as a binding publication, and no
+guardian-participation requirement is asserted here. See section 8.
+
+3. LICENSING HISTORY AND BOUNDARIES
+
+This transition does not rewrite history and does not revoke a permission already
+granted. Three licensing regimes exist in this repository's history:
+
+| Range | Licence |
 | --- | --- |
 | `main`, initial commit `5aee287` (2026-11-14) through commit `1768aad` (2026-11-18), inclusive | MIT |
-| `main`, from the first commit that contains this NOTICE and the draft `LICENSE` onward | VOLDBASE Source-Available License (draft) |
+| `main`, from commit `2b31d97589d5af7b4c7e7925b725e7bd53c1c2e9` (2026-11-19) up to, but not including, the first commit named below | VOLDBASE Source-Available License (bespoke draft, now retired) |
+| `main`, from the first commit whose tree contains this BUSL 1.1 `LICENSE` and this NOTICE onward | Business Source License 1.1 |
 
-Two facts make the prior side exact. `LICENSE` was committed once, in the
-initial commit, and was not modified again on `main`: the MIT text at `5aee287`
-and at `1768aad` is the identical file, so every commit in that range carried
-MIT. And the repository has **no tags and no published releases**, so there are
-no release artifacts to place on either side of the boundary.
+**The MIT side is verified.** `LICENSE` was committed once, in the initial commit,
+and was not modified again before the bespoke draft: the blob at `5aee287` and the
+blob at `1768aad` are identical (`fc6a6b426da62f7d4cbfa4f5ac5078a822252c92`), so
+every commit in that range carried MIT. The repository has **no tags and no
+published releases**, so there are no release artifacts to place on either side of
+that boundary. A version obtained under MIT remains available under MIT, with the
+commercial and sublicensing permissions MIT grants; this transition neither
+withdraws nor narrows them. Past use is not recharacterised and is not described
+as unlicensed.
 
-**The limitation.** The first commit under this license is the first commit on
-`main` whose tree contains this NOTICE and the draft `LICENSE`. It is identified
-by that fact alone, not by a commit message or by a particular way of landing
-the change: whether it is a merge commit, a squashed commit or a direct commit,
-the boundary is the first commit on `main` that contains these documents. That
-commit did not exist when this NOTICE was written, so its identifier is not
-recorded here and has not been guessed; until it exists on `main`, no version on
-`main` is distributed under this draft. Copies taken from an unmerged branch
-are not releases and carry the draft text, but that label does not by itself
-decide what legal effect, if any, the draft has on such a copy; that is a
-question for counsel. The identifier should be filled in when the change lands.
-Still unresolved: how a repository or product that contains files under both
-licenses should be described (MIT, source-available or both), how version
-numbers should be labelled across the change, and whether any copy of an earlier
-version was distributed outside this repository. These are listed under "Open
-questions" rather than resolved here.
+**The bespoke draft starts at a recorded commit.**
+`2b31d97589d5af7b4c7e7925b725e7bd53c1c2e9` is the first commit on `main` whose
+tree contains the bespoke `LICENSE` (versioned `0.4-draft`), `NOTICE`,
+`CONTRIBUTING.md` and `TRADEMARKS.md`; `1768aad`, the previous `main` tip,
+contains none of them. This is the fact recorded by pull request #25, which is
+still open and unmerged; the record is carried forward here rather than dropped.
+The bespoke draft is retired by this transition and no longer describes the
+current licence, but copies distributed while it was current are not relicensed
+by this change. What legal effect that draft had, if any, on those copies remains
+a question for counsel.
 
-Repository-level license metadata is not a grant. GitHub's license detection
-reports the repository's `LICENSE` file, and may keep reporting MIT while a
-licence change is pending or if detection lags. What governs a copy is the
-license text that accompanied it, not the metadata badge.
+**The BUSL 1.1 boundary is not yet known and is not guessed.** The BUSL 1.1 side
+begins only at the first commit on `main` whose tree contains this `LICENSE` and
+this NOTICE. That commit does not exist on `main` at the time of writing; the
+change is proposed in a Draft pull request that has not been merged. Its
+identifier must be recorded after the transition is merged into `main`, and must
+not be inferred from a branch, a pull-request number or an assumed merge method.
+Until such a commit exists on `main`, no version on `main` is distributed under
+BUSL 1.1. Copies taken from an unmerged branch carry the BUSL 1.1 text, but that
+does not by itself decide what legal effect, if any, it has on such a copy.
+
+**This transition is not retroactive.** BUSL 1.1 does not apply to MIT-era
+commits or copies, and it does not apply to copies distributed under the bespoke
+draft. No historical notice has been removed: the MIT and bespoke-draft records
+above are the record of what was distributed under which terms.
+
+Repository-level licence metadata is not a grant. GitHub's licence detection
+reports the repository's `LICENSE` file and may report the generic "Other" or
+`NOASSERTION` category, or lag behind, for a parameterised licence such as BUSL
+1.1. What governs a copy is the licence text that accompanied it, not the
+metadata badge.
 
 4. THIRD-PARTY COMPONENTS
 
 VOLDBASE does not vendor third-party source in this repository. It depends on
 the following packages, installed through npm and governed by their own
-licenses, not by `LICENSE`:
+licences, not by `LICENSE`:
 
 | Component | Version (lockfile) | License | Role |
 | --- | --- | --- | --- |
@@ -117,50 +206,69 @@ notices and comply with the Apache-2.0 and MIT terms, including any NOTICE
 requirements of Apache-2.0.
 
 No ownership of the components above is claimed. Their copyright holders
-retain all rights. See `LICENSE` section 3.2 and section 9.
+retain all rights. BUSL 1.1 does not relicense any third-party component, and
+the Change License does not reach a component that is governed by its own terms.
 
-5. CONTRIBUTORS
+5. CONTRIBUTORS AND RIGHTS
 
-**Copyright stays where it is held.** The project does not claim ownership of
-contributors' work, and no contribution becomes the Copyright Holder's
-property. Copyright in a contribution remains with whoever actually holds it:
-an individual contributor to the extent they own it, or an employer, client or
-other organisation that owns or controls it. The project does not assert that
-every contributor personally owns copyright in what they submit, and it does
-not decide ownership. A contribution is licensed to the project, not assigned
-to it: `LICENSE` section 8.4 grants the Copyright Holder a perpetual,
-irrevocable, transferable and sublicensable license to reproduce, modify,
-distribute and relicense the contribution as part of the Software, including
-under commercial terms, but only to the extent the grantor holds, or is
-authorised to grant, those rights.
+**What the repository history records.** At the `main` head this draft was
+written against (`91ac286`), `main` holds 42 commits. Git metadata attributes 41
+of them to the repository owner's account (`Zakariaika
+<59582267+Zakariaika@users.noreply.github.com>`, confirmed by the owner to be
+Taqiyeddin Maatlia). It attributes one to an automated coding agent:
+`4c8a8b709a4cdae5669bfdfd771dde5674eceb0e` ("docs(adr): publish ADR-0021 for
+Python static analysis"), whose Git author and committer are `Codebuff
+<noreply@codebuff.com>` and which GitHub attributes to the `codebuff-team`
+account. It reached `main` through PR #26, merged as `440002a`.
 
-**Consent is recorded, not presumed.** Submitting a pull request, pushing a
-commit, attaching a patch or opening an issue does not by itself agree to those
-terms, and the project does not treat it as agreement. A contribution is
-accepted only after the contributor has recorded the explicit statement
-specified in `CONTRIBUTING.md` — signed with their name or handle and a date —
-and a maintainer must not merge a contribution that lacks it (`LICENSE` 8.1 and
-8.10). The recorded statement stays with the contribution's history. The
-procedure is a documented consent mechanism, not a legal conclusion: whether it
-is sufficient in any jurisdiction is an open question, recorded in section 8.
+Eighteen commits carry a `Co-authored-by:` trailer naming an automated agent:
+fourteen `Codebuff <noreply@codebuff.com>`, one `Codebuff
+<codebuff@users.noreply.github.com>`, one `Buffy <noreply@codebuff.com>` and two
+`github-actions[bot]`. Commit provenance is also mixed in another way:
+thirty-four commits were committed by `GitHub <noreply@github.com>` as squash or
+merge commits for pull requests, seven by the owner's account and one by
+`Codebuff`; three of the 42 are "Merge pull request" commits (#1, #26 and #27).
+No commit names any other person as author or co-author, and no contribution
+from outside this repository has been merged.
 
-**Contributions owned by an organisation.** A contribution may be owned or
-controlled by an employer, client or other organisation rather than by the
-individual who submits it. In that case the project requires that the
-organisation's authority to submit the contribution and to grant the `LICENSE`
-section 8.4 licence be recorded, either in the contributor's acceptance
-statement or in separate written terms with the Copyright Holder (`LICENSE` 8.1
-and 8.2(d)). Copyright is not claimed from that organisation either, and a
-contributor is not asked to claim copyright they do not hold.
+**What that metadata does not establish.** A Git author or committer field, an
+account name, a co-author trailer or the use of an automated coding tool is not
+by itself proof of legal authorship, of copyright ownership or of the scope of
+anyone's rights, and this NOTICE does not treat it as such. In particular it does
+not claim that the automated agent holds no copyright, it does not claim that
+the owner automatically owns output produced with that tool, and it does not
+identify any person or organisation as the owner of that material. Whether
+copyright subsists in AI-assisted output, who holds it and on what basis, is
+unsettled and is listed under "Open questions".
 
-**Authorship and metadata.** The Git history records commit authors, and those
-fields are reproduced by Git, not verified by the project. At the time of this
-draft, the commits were authored by the copyright holder's account or by an
-automated coding agent acting on the copyright holder's instructions, and no
-external contribution had been merged. A commit author field, an account name or
-the use of an automated coding tool is not by itself proof of authorship,
-ownership or the scope of anyone's rights, and this NOTICE does not treat it as
-such.
+**What follows from that.** No contributor licence agreement, copyright
+assignment or signed contribution terms exist in this repository, and no
+recorded contributor consent statement was ever obtained. Earlier documents
+described a consent procedure; no contribution ever went through it. The absence
+of those instruments is a fact about this repository's records. It is not a
+finding about ownership of AI-assisted output, which this NOTICE leaves open.
+No third-party contributor is known to hold copyright in the contents of this
+repository, and no permission from a third-party contributor is recorded here.
+Equally, the project does not claim any right over a contribution that does not
+exist, and this NOTICE does not assert that contributors have granted a
+relicensing right. In particular:
+
+- copyright ownership is not claimed over any third-party work;
+- permission to distribute a contribution under BUSL 1.1 is not recorded, because
+  no contribution from another person exists;
+- permission to relicense a contribution under GPL-2.0-or-later, or to offer it
+  under separate commercial terms, is **not** claimed and is **not** implied by
+  BUSL 1.1. BUSL 1.1 contains no contributor licence grant, no copyright
+  assignment and no relicensing right in favour of the Licensor. The bespoke
+  draft's broad contributor relicensing clause is not carried over.
+
+**Contributions from this point on.** A contribution is accepted under the
+project's licence as part of VOLDBASE, as described in `CONTRIBUTING.md`;
+copyright stays with whoever holds it. If the project ever needs rights broader
+than that — for example to offer a contribution under separate commercial terms
+— a separate written agreement would be required, and none exists. Whether such
+an agreement is needed, and what it must contain, is an open question in section
+8, not a settled practice.
 
 **Materials requiring verification.** The repository contains original source,
 tests and documentation, and does not vendor third-party code, copy upstream
@@ -214,77 +322,95 @@ notice, not marketing:
 
 7. TRADEMARKS
 
-The VOLDBASE name, logo and visual identity are not licensed by `LICENSE`. See
-`TRADEMARKS.md` for permitted and prohibited uses.
+The VOLDBASE name, logo and visual identity are not licensed by `LICENSE`; the
+BUSL 1.1 text states that it grants no right in any trademark or logo of the
+Licensor or its affiliates. See `TRADEMARKS.md` for permitted and prohibited
+uses. That policy is separate from the software licence: it grants no right in
+the Software, it does not repeat or extend the licence terms, and it imposes no
+condition on copying, modifying or distributing the Software.
+
+Where a copyright, licence or origin notice must be preserved, that duty comes
+from the licence that governs your copy (`LICENSE`), to the extent that licence
+expressly imposes it — not from this NOTICE, which is informational, and not from
+`TRADEMARKS.md`. The brand policy addresses only how the Brand is used, including
+the use of notices in a way that misstates origin or suggests endorsement.
 
 8. OPEN QUESTIONS FOR LEGAL REVIEW
 
-This draft deliberately leaves the following unresolved rather than guessing:
+This transition deliberately leaves the following unresolved rather than
+guessing:
 
-- The final form of the copyright line (for example whether a year range is
-  wanted, and whether the name should carry a legal-entity suffix). The identity
-  question is settled: "Zakariaika" is the GitHub handle of Taqiyeddin Maatlia,
-  confirmed by the owner.
-- The exact identifier of the first commit under this license: the first commit
-  on `main` whose tree contains these documents, however the change is landed.
-  The prior side is verified (`5aee287` through `1768aad` under MIT, with no
-  tags or releases); the new-side commit does not exist yet and must be recorded
-  when it does, without assuming a merge or a commit message.
-- Whether a repository or product that contains files under both licenses should
-  be labelled MIT, source-available or both, and whether any copy of an earlier
-  version was distributed under MIT outside this repository.
-- Governing law, jurisdiction and dispute-resolution forum (`LICENSE` 14.5).
-- Whether the non-commercial definitions cover the intended cases, in
-  particular academic research with industry funding, non-profit internal use,
-  and evaluation by a company considering a commercial license.
-- Whether the contribution terms (`LICENSE` section 8) are sufficient for the
-  project's intended relicensing flexibility, including how moral rights that
-  cannot be waived in some jurisdictions are handled.
-- Whether the consent procedure in `CONTRIBUTING.md` — an explicit signed
-  statement recorded on the pull request, with no consent inferred from the
-  submission itself — is legally sufficient to bind a contributor, and what
-  additional steps (a separate signed agreement, a CLA service, a corporate
-  signatory) a lawyer would require. Also whether a contributor who is a minor,
-  or who contributes as part of employment, needs a different mechanism, and
-  whether an organisation's recorded authority for a contribution it owns is
-  sufficient without separate written terms (`LICENSE` 8.1, 8.2(d)).
-- Whether an acceptance recorded for a pull request can validly cover later
-  commits pushed to that request before merge (`LICENSE` 8.1), or whether each
-  commit needs a fresh statement.
-- Whether the direct-grant construction in `LICENSE` 4.4 is effective in the
-  intended jurisdictions, in particular whether a recipient's permission truly
-  survives a redistributor's breach, and whether `LICENSE` 8.5 limits a
-  recipient's grant to non-commercial rights in every legal system.
-- Whether `LICENSE` section 11's materiality standard, its three classes of
-  breach — fully curable, stoppable-but-not-undoable, and genuinely
-  incurable — the 30-day cure period, the notice mechanics and the
-  post-termination deletion duty are appropriate and enforceable, and how they
-  interact with rights that cannot be waived or revoked. In particular,
-  whether treating cessation or mitigation of continuing effects as a cure,
-  rather than as an incurable breach, is correct in each intended
-  jurisdiction, and whether a past occurrence that cannot be undone must still
-  carry a remedy.
-- What liability position can be stated where exclusion is not permitted, and
-  whether a monetary cap or insurance is appropriate (`LICENSE` 13.2). This
-  draft sets no cap, formula or fixed amount, and asserts no particular
-  limitation, because none could be chosen responsibly without advice.
-- How the open non-commercial cases in `LICENSE` 1.8(j)–(n) should be
-  classified: non-profit internal use, government and public-sector use,
-  mixed-funded research, a donation-funded hosted service, and whether an
-  unconditional personal gift to a contributor or to the project is itself a
-  Commercial Use. The third donation case — a payment, sponsorship or donation
-  tied to commercial operation or a benefit — is classified as commercial in
-  `LICENSE` 1.4(f) and 1.8 and is not left open here.
-- Whether the scope of the evaluation allowance in `LICENSE` 1.3(d) — no fixed
-  period, no production use, no paid delivery of results — is workable.
-- Whether any prose, algorithm, design element or AI-assisted output in the
-  repository reproduces or adapts protected third-party material.
-- Whether any dependency, tool or asset imposes notice or redistribution
-  obligations beyond those recorded in section 4.
-- Whether the name and logo have any registered or common-law trademark status.
-- Whether the conditions in `LICENSE` section 4.2 are sufficient in practice to
-  stop a modified version from becoming a substitute commercial product, and
-  whether the naming requirement can be applied consistently to package names,
-  repository names and hosted forks.
+- **Legal review of the transition as a whole.** Whether BUSL 1.1 with this
+  Additional Use Grant is enforceable, and whether it achieves the intended
+  policy, has not been reviewed by a lawyer.
+- **Contractual requirements of the Licensor's grant.** Whether any formality —
+  signature, writing, or another requirement of applicable law — must be
+  satisfied for this licence, or for a commercial licence, to bind the Licensor,
+  and which governing law applies, must be assessed under applicable law by
+  qualified legal counsel before this licence is published or relied on as
+  binding. This document does not represent that the licence is approved for
+  binding publication, and it asserts no guardian-participation requirement.
+- **Covenant 2 compliance of the Additional Use Grant.** The grant is drafted as
+  a limited permission whose scope excludes hosted or managed services,
+  standalone resale, embedding in a competing product and third-party
+  operational control. It is analysed as imposing no additional restriction on
+  the rights BUSL 1.1 already grants (copying, modification, derivative works,
+  redistribution and non-production use). Whether a court or counsel would read
+  the exclusions that way is unresolved.
+- **The exact BUSL 1.1 boundary commit.** It does not exist on `main` yet and
+  must be recorded after the transition is merged, without assuming a merge, a
+  squash or a commit message.
+- **The bespoke draft's legal effect.** What effect, if any, the retired
+  `0.4-draft` licence had on copies distributed between
+  `2b31d97589d5af7b4c7e7925b725e7bd53c1c2e9` and the BUSL 1.1 boundary remains a
+  question for counsel. It is not revoked here, and it is not carried forward.
+- **Interaction with pull request #25.** PR #25 proposes recording the bespoke
+  boundary commit (`2b31d97`) in `LICENSE`, `NOTICE`, `README.md` and ADR-0020.
+  This transition incorporates that verified fact in this NOTICE and in
+  ADR-0020, and rewrites the same files, so the two changes conflict. PR #25
+  remains open and unmodified; which lands first, and whether PR #25 is then
+  closed as superseded, is a human decision. Neither the fact nor PR #25's record
+  is discarded.
+- **Change License compatibility.** The Change License is GPL-2.0-or-later. The
+  runtime dependency is Apache-2.0 (TypeScript) and the development dependencies
+  are MIT. Apache-2.0 is understood to be compatible with GPLv3 but not with
+  GPLv2 alone, so the "or later" form matters; whether a GPL-2.0-or-later Change
+  License can validly cover this distribution as a whole, and what it means for
+  the Apache-2.0 component, needs counsel's confirmation.
+- **Commercial licensing channel.** BUSL 1.1 requires a commercial licence for
+  production use outside the Additional Use Grant. No written commercial licence
+  process, price, term or agreement exists yet, and whether the Licensor may
+  grant one, and in what form, is unresolved and part of the contractual-review
+  question above.
+- **Contribution rights.** No contributor agreement exists. If an external
+  contribution is ever merged, what permission is needed to distribute it under
+  BUSL 1.1, and whether the project may relicense it under GPL-2.0-or-later or
+  offer it under separate commercial terms, is unresolved. This NOTICE does not
+  claim those rights.
+- **Whether this NOTICE could create an obligation of its own.** It is drafted
+  as informational and asserts no licence condition. Whether a document
+  distributed alongside the Software could ever be read as a separate
+  contractual obligation — including an obligation to keep this file, and
+  particularly for copies governed by BUSL 1.1, whose canonical text requires
+  only that the License itself be conspicuously displayed on each copy — is not
+  settled here and is a question for counsel. This NOTICE does not assert or
+  deny that possibility; the opening states only what the licence texts impose.
+- **Whether previously distributed copies exist outside this repository** under
+  MIT or the bespoke draft, and how a repository or product containing files
+  under more than one licence should be labelled.
+- **Governing law, jurisdiction and dispute-resolution forum.** BUSL 1.1 does
+  not specify them, and none is specified elsewhere.
+- **Whether any prose, algorithm, design element or AI-assisted output in the
+  repository reproduces or adapts protected third-party material**, and whether
+  any dependency, tool or asset imposes notice obligations beyond section 4.
+- **Authorship and ownership of AI-assisted output.** One commit on `main` is
+  authored by an automated coding agent's account and eighteen name an agent as
+  co-author, as section 5 records. Whether copyright subsists in what those
+  commits produced, who holds it, whether anything in this repository licenses
+  or transfers it, and what the `Copyright (c) 2026 Taqiyeddin Maatlia` line
+  should say in consequence, are not settled by the available records. This
+  NOTICE refers them to counsel and takes no position on them.
+- **Whether the name and logo have any registered or common-law trademark
+  status.**
 
 — End of NOTICE —

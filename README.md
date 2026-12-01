@@ -439,7 +439,7 @@ Further reading:
 ├── tests/                       # Node test runner suites
 ├── .github/workflows/ci.yml     # Typecheck + build + tests on every PR
 ├── .env.example                 # Documented configuration surface
-├── LICENSE                      # Source-available license (draft)
+├── LICENSE                      # Business Source License 1.1 (proposed)
 ├── CONTRIBUTING.md              # Contribution terms and consent procedure
 ├── NOTICE                       # Copyright, third-party and scope notices
 └── TRADEMARKS.md                # Name, logo and brand-use policy
@@ -647,31 +647,53 @@ remains out of sequence, not an optimisation.
 
 ## License
 
-VOLDBASE is **source-available, not open source**. The current draft license
-permits personal, educational and other non-commercial use, non-commercial
-modification, non-commercial contributions, and non-commercial distribution of
-modified versions that are renamed, carry no official branding, state that they
-are unofficial, and keep the notices. Commercial use — including internal
-business use — selling, sublicensing and any commercial distribution of the
-Software or of a modified version require prior written permission from the
-copyright holder.
-
-- [LICENSE](LICENSE) — the license text (draft, not legally reviewed)
-- [CONTRIBUTING.md](CONTRIBUTING.md) — contribution terms and the procedure
-  that records a contributor's explicit consent
-- [NOTICE](NOTICE) — copyright, third-party components, prior licensing and
-  current product-scope statements
-- [TRADEMARKS.md](TRADEMARKS.md) — name, logo and brand-use rules
-
-The license text is a draft: it has not been reviewed by a lawyer and is not a
-claim of enforceability in any jurisdiction. Every commit on `main` up to and
+**Status: proposed, not yet in force on `main`.** `main` currently distributes
+VOLDBASE under the retired bespoke VOLDBASE Source-Available License
+(`0.4-draft`), introduced at `2b31d97` (2026-11-19). This pull request proposes
+replacing that text with the [Business Source License 1.1](LICENSE) (BUSL 1.1);
+BUSL 1.1 governs `main` only once this change is merged. Every commit up to and
 including `1768aad` (2026-11-18) was distributed under the MIT License and
 remains available under MIT for anyone who obtained it; the repository has no
-tags and no releases, so there is no other release boundary. Versions that
-include this license are offered under the draft only, from the commit that
-introduces it onward — `NOTICE` section 3 records that boundary and the one part
-of it that cannot be known before the change is merged. A contribution is
-accepted only with a recorded, explicit acceptance of the contribution terms;
-submitting a pull request alone does not record it (see
-[`CONTRIBUTING.md`](CONTRIBUTING.md)). The change and its open questions are
-recorded in [ADR-0020](docs/adr/0020-licensing-model.md).
+tags and no releases. `NOTICE` section 3 records all three periods and states
+that the BUSL 1.1 boundary commit will be recorded only after this change is
+merged into `main`. No change is retroactive.
+
+**What the proposed licence says.** As proposed, VOLDBASE would be
+**source-available, not open source**, under BUSL 1.1. BUSL 1.1 permits copying,
+modification, derivative works, redistribution and non-production use.
+Production use is permitted only within the Additional Use Grant in `LICENSE`:
+
+- **internal business use** by an organization, operated by its employees and
+  contractors on its behalf and solely for its internal purposes; and
+- **professional consulting**, where an organization operates VOLDBASE itself to
+  analyze its clients' software projects and provides the services or results to
+  those clients — without giving clients any independent right to operate
+  VOLDBASE.
+
+Offering VOLDBASE itself as a hosted, managed or SaaS product, reselling it as a
+standalone commercial product, embedding it in a competing product or
+third-party service that grants independent access to its functionality, and
+giving third parties independent operational control of a deployment are outside
+the grant; those uses need a commercial licence under BUSL 1.1. On each version's
+Change Date — the fourth anniversary of its first public distribution under the
+licence, or any earlier Change Date for that version — that version becomes
+available under the GNU General Public License, version 2.0 or any later version.
+
+- [LICENSE](LICENSE) — the standard BUSL 1.1 text with this project's parameters
+  (proposed in this pull request, not legally reviewed)
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how contributions are licensed
+- [NOTICE](NOTICE) — informational: copyright, third-party components,
+  licensing history, product-scope statements, and which licences do or do not
+  require the file to be kept. It is not a licence and states no condition of its
+  own
+- [TRADEMARKS.md](TRADEMARKS.md) — name, logo and brand-use rules
+
+The proposed licence is a draft: it has not been reviewed by a lawyer and is not
+a claim of enforceability in any jurisdiction. Any question about its
+enforceability, governing law or contractual requirements must be assessed under
+applicable law by qualified legal counsel before the licence is treated as
+binding; no guardian-participation requirement is asserted. The decision
+and its open questions are recorded in
+[ADR-0020](docs/adr/0020-licensing-model.md), which remains **Proposed**. Its
+status, and the licensing history in `NOTICE` section 3, are the record of what
+is proposed and what is currently in force.

@@ -1,361 +1,267 @@
-# 0020 — Licensing model: source-available, non-commercial by default
+# 0020 — Licensing model: Business Source License 1.1 with a limited production-use grant
 
-- Status: Proposed (draft documents; legal review required before this is treated as final)
-- Date: 2026-11-19
-- Supersedes: [0001](0001-product-scope.md), decision 5 (licensing only)
+- Status: Proposed (draft licensing documents; legal review required before this is treated as final or binding)
+- Date: 2026-11-19, revised 2026-11-30 to adopt BUSL 1.1
+- Proposes to supersede on acceptance: [0001](0001-product-scope.md), decision 5 (licensing only). Until this ADR is accepted, ADR-0001 remains Accepted with all five decisions, and decision 5 (V0.1 is MIT) remains the decision in force.
+- Not yet in force: this decision is proposed by an unmerged Draft pull request and does not describe the licence currently distributed from `main`, which still carries the bespoke `0.4-draft`.
 
 ## Context
 
 ADR-0001 decided that "V0.1 is local-first and open source (MIT)", and the
-repository has been distributed under the MIT License since its first commit.
-The owner's actual policy is different: commercial use, selling, sublicensing
-and commercial redistribution are meant to require explicit permission, and the
-VOLDBASE name and visual identity are meant to identify this project only.
+repository was distributed under the MIT License from its first commit. MIT
+grants everyone the right to use, copy, modify, merge, publish, distribute,
+sublicense and sell the software for any purpose, including commercial use,
+royalty-free and irrevocably.
 
-MIT cannot express that policy. It grants everyone the right to use, copy,
-modify, merge, publish, distribute, sublicense and sell the software, for any
-purpose, including commercial and internal business use, royalty-free and
-irrevocably. Keeping MIT in `LICENSE` while documenting a non-commercial policy
-elsewhere would leave two contradictory grants in the same repository, and the
-more permissive one would win for anyone who relied on it.
+This decision was first recorded with a bespoke "VOLDBASE Source-Available
+License" draft (`0.4-draft`) replacing the MIT text. That draft was never
+accepted, never legally reviewed, and carried a broad contributor relicensing
+clause that no contributor record supports. A bespoke licence of that size is
+hard to read, hard to apply and exposes the project to drafting risk that the
+owner cannot have reviewed. The policy it tried to express is a standard one:
+source-available today, open source after a fixed period.
 
-The repository is also only at the stage of documenting a policy: it has not had
-legal review and the governing law is not chosen. The copyright holder line is
-being restated as the person's name, the owner having confirmed that the GitHub
-handle "Zakariaika" and Taqiyeddin Maatlia are the same person, so no separate
-author and no transfer of copyright is involved. A final license cannot honestly
-be claimed yet, and the documents must not pretend otherwise.
+The Business Source License 1.1 is the standard, widely used instrument for
+exactly that policy. It is parameterised rather than rewritten, which means the
+operative text is already drafted, reviewed by many licensors and matched by
+SPDX. The licensor fills in only the Licensor, the Licensed Work, an Additional
+Use Grant, a Change Date and a Change License, and covenants not to modify the
+text in any other way.
+
+The repository has had no legal review, and this ADR draws no conclusion about
+enforceability. An earlier draft of this ADR described the Licensor as a minor;
+that statement was incorrect and is withdrawn, and no guardian-participation
+requirement is asserted. The copyright holder line is restated as the person's
+name, the owner having confirmed that the GitHub handle "Zakariaika" and
+Taqiyeddin Maatlia are the same person, so no separate author and no transfer of
+copyright is involved. A final licence cannot honestly be claimed yet, and the
+documents must not pretend otherwise.
 
 ## Decision
 
-1. **Replace the MIT license text with a clearly labelled draft** of a
-   source-available, non-commercial license in `LICENSE`, versioned `0.4-draft`.
-   The draft states that it has not been legally reviewed and is not a claim of
-   enforceability, in its own first section rather than in a footnote.
+1. **Replace the bespoke draft entirely with the standard Business Source
+   License 1.1.** `LICENSE` now contains the canonical BUSL 1.1 text, verified
+   against the SPDX canonical text (`BUSL-1.1`), including the Covenants of
+   Licensor. The standard text is reproduced unmodified; the only insertion is
+   the Parameters block, which the licence itself provides for. No bespoke
+   clause, definition, termination regime, liability formula or contribution
+   term is carried over, and none of the old section numbering survives.
 
-2. **Grant non-commercial permission and reserve everything else.** Personal,
-   educational and other non-commercial use, non-commercial modification,
-   non-commercial redistribution of unmodified copies, non-commercial
-   distribution of modified versions that meet the conditions in `LICENSE` 4.2,
-   and non-commercial contributions are permitted. Commercial use (including
-   purely internal business use), selling, sublicensing and commercial
-   distribution — of the Software or of any modified version — require prior
-   written permission.
+2. **Fill only the permitted parameters.** Licensor: Taqiyeddin Maatlia.
+   Licensed Work: VOLDBASE, the software distributed in this repository,
+   licensed per version. Change License: GNU General Public License, version 2.0
+   or any later version ("GPL-2.0-or-later"), which satisfies Covenant 1. Change
+   Date: the fourth anniversary of the date on which the specific version is
+   first publicly distributed under this License, with the standard rule that
+   the Change Date or the fourth anniversary applies, whichever comes first. The
+   Change Date may vary by version, as BUSL 1.1 provides.
 
-3. **Define scope explicitly.** `LICENSE` section 3 lists covered paths
-   (`src/`, `bin/`, `tests/`, `docs/`, original root documents and
-   configuration) and excludes third-party components, contributors' work, the
-   Brand, and any file carrying its own header. Third-party material is governed
-   by its own license; contributor copyright is never claimed.
+3. **Grant limited production use through the Additional Use Grant.** BUSL 1.1
+   grants non-production use only; the Additional Use Grant in `LICENSE` adds
+   two production uses: (a) an organization's own internal business and
+   operational use, operated by its employees and contractors on its behalf and
+   solely for those internal purposes; and (b) professional consulting, where an
+   organization operates the Licensed Work itself to analyze its clients'
+   software projects as part of professional consulting, software engineering,
+   code review or similar services and provides the services or analysis results
+   to those clients. The consulting permission does not give a client any
+   independent right to operate or control the Licensed Work.
 
-4. **Add `NOTICE`.** It carries the copyright line, the third-party component
-   table with licenses, the prior-licensing (MIT) record, the contributor
-   position, and statements that the current version does not execute imported
-   project code and does not provide a validated security guarantee.
+4. **Bound the grant without adding restrictions to the licence.** The
+   Additional Use Grant states that it does not extend to, and grants no
+   production-use right for, offering the Licensed Work itself as an externally
+   accessible hosted, managed or software-as-a-service product; reselling it as a
+   standalone commercial product; embedding it in a competing product or
+   third-party service that grants independent access to its functionality; or
+   giving third parties independent operational control of a deployment. Those
+   sentences describe the outer edge of the added permission. They are not
+   drafted as prohibitions and they do not touch copying, modification,
+   derivative works, redistribution or non-production use, which BUSL 1.1 grants
+   independently. Covenant 2 requires the Additional Use Grant not to impose any
+   additional restriction on the right granted in the licence, and the wording is
+   analysed as satisfying that requirement: nothing that BUSL 1.1 grants is
+   narrowed, and the only thing bounded is the new production permission itself.
 
-5. **Add `TRADEMARKS.md`.** Name, logo and visual identity are not licensed by
-   `LICENSE`. Factual references are allowed; anything suggesting official
-   affiliation, or naming a fork VOLDBASE, is not. No trademark registration is
-   claimed.
+5. **Claim no rights in client material.** The Additional Use Grant states
+   expressly that it grants no ownership of, and no other rights in, any client's
+   source code, data or other intellectual property. Analysis output is not a
+   claim over the analyzed project.
 
-6. **Remove the machine-readable MIT grant.** `package.json` no longer declares
-   `"license": "MIT"`; it uses the npm convention `SEE LICENSE IN LICENSE`, and
-   the lockfile root entry follows. This is metadata only: no source file, test,
-   build output or application behavior changes.
+6. **Do not add project-specific terms to the licence text.** Covenant 4 forbids
+   modifying BUSL 1.1 in any other way, so no local amendment, exception,
+   termination regime or liability cap is inserted. Statements that are not
+   licence terms — the history record, the contributor position, the product
+   limitations and the trademark policy — live in `NOTICE`, `CONTRIBUTING.md` and
+   `TRADEMARKS.md`, which grant no permission in the Software and cannot override
+   `LICENSE`.
 
-7. **Do not rewrite the historical record.** ADR-0001 is marked superseded for
-   its licensing decision only; its product-scope decisions remain in force. The
-   README license section is corrected so no current document still advertises
-   MIT for future distributions.
+7. **Update every licensing document consistently.** `NOTICE` explains the BUSL
+   parameters, the Additional Use Grant, the historical record and the open
+   questions; `README.md` describes the current licence and the history;
+   `docs/adr/README.md` indexes this ADR under its current title;
+   `CONTRIBUTING.md`, `.github/pull_request_template.md` and `TRADEMARKS.md` are
+   corrected so no document still describes the retired draft. Stale references
+   to the bespoke licence's sections, its `0.4-draft` version and its
+   prior-written-permission rule for all commercial use are removed.
 
-8. **Make redistribution a direct grant, not a sublicense.** Passing on an
-   unmodified copy, or distributing a modified version that meets `LICENSE` 4.2,
-   is permitted free of charge; the recipient receives their own non-commercial
-   permission from the Copyright Holder under `LICENSE` 4.1, and the
-   redistributor grants nothing in the Software and adds no terms to it.
-   Non-transferability and non-sublicensability therefore do not conflict with
-   4.1(c) or 4.2: the copy is passed on, the permission is not moved (`LICENSE`
-   4.4). A modified version's own original additions remain the modifier's to
-   license, and no redistribution grants a recipient a commercial right
-   (`LICENSE` 4.5).
+8. **Keep machine-readable metadata conservative.** `package.json` and the
+   lockfile root entry keep `"license": "SEE LICENSE IN LICENSE"`, the npm
+   convention for a licence whose terms are not a single SPDX identifier. BUSL
+   1.1 with a filled-in Additional Use Grant is a parameterised licence, so
+   claiming the bare `BUSL-1.1` identifier as if it were a complete grant would
+   overstate what the metadata expresses, and inventing a private identifier is
+   worse. The metadata is not a grant; the licence text governs.
 
-9. **State the contribution grant precisely, and record consent explicitly.**
-   Contributors keep copyright; the license back is a perpetual, irrevocable,
-   transferable, sublicensable right to reproduce, modify, distribute and
-   relicense the contribution as part of the Software, including under
-   commercial terms. It is a license, not an assignment, and no ownership of a
-   contribution is claimed (`LICENSE` 8). Consent is not inferred from the act
-   of submitting: a contribution is accepted only after the contributor posts
-   the signed statement specified in `CONTRIBUTING.md`, which identifies them
-   and the date and is kept with the contribution's history, and a maintainer
-   must not merge without it (`LICENSE` 8.1, 8.10; `.github/pull_request_template.md`
-   prompts for it). The procedure is described as a documented consent
-   mechanism, never as legally sufficient (`LICENSE` 8.11).
+9. **Reset the contribution position rather than carry over the old one.** The
+   bespoke draft's contributor relicensing clause is removed. BUSL 1.1 contains
+   no contributor licence grant, no assignment and no relicensing right in the
+   Licensor's favour, and this ADR does not claim otherwise. `CONTRIBUTING.md`
+   states the position that actually applies: a contribution is licensed under
+   the project's licence as part of VOLDBASE, copyright stays with its holder,
+   no CLA is invented, and any broader right — relicensing under GPL-2.0-or-later
+   beyond what distributing under BUSL 1.1 already implies, or separate
+   commercial licensing — would need a separate written agreement that does not
+   exist and is recorded as an open question. The provenance recorded in
+   `NOTICE` section 5 is part of that position: one commit on `main` is authored
+   by an automated coding agent's GitHub account (`codebuff-team`) and eighteen
+   carry an agent as co-author, so this ADR does not describe every commit as
+   authored by the owner's account. Git metadata is not treated here as proof of
+   legal authorship or of ownership. Whether copyright subsists in AI-assisted
+   output, and who holds it, is left open; this ADR asserts neither that the
+   agent holds no copyright nor that the owner automatically owns that output.
 
-10. **Permit non-commercial distribution of modified versions, under named
-    conditions.** `LICENSE` 4.2 allows a modified version to be distributed
-    non-commercially only if it uses a different name, uses none of the official
-    identity, states that it is modified, unofficial and unaffiliated, preserves
-    every copyright, license and third-party notice, implies no endorsement, and
-    ships the license texts for recipients; the distribution must be free of
-    charge and unmonetised. This replaces the earlier draft's requirement of
-    written permission for every distribution of a modified version, and it
-    keeps commercial distribution behind `LICENSE` 5. `LICENSE` 4.3 and 4.5 are
-    worded so that the new permission cannot be read as a commercial right.
+10. **Preserve the historical boundaries without claiming retroactivity.** The
+    MIT side is verified: `5aee287` through `1768aad`, inclusive, with an
+    identical `LICENSE` blob (`fc6a6b4`) and no tags or releases. The bespoke
+    draft begins at `2b31d97589d5af7b4c7e7925b725e7bd53c1c2e9`, the first commit
+    on `main` whose tree contains its `LICENSE`, `NOTICE`, `CONTRIBUTING.md` and
+    `TRADEMARKS.md` — the fact recorded by the still-open PR #25, carried forward
+    here. The BUSL 1.1 side begins only at the first commit on `main` whose tree
+    contains the new `LICENSE` and `NOTICE`; that commit does not exist yet and
+    its identifier is neither guessed nor assumed. BUSL 1.1 is not applied
+    retroactively to MIT-era commits or to bespoke-draft copies, no historical
+    notice is removed, and the legal effect of the retired draft on copies it
+    covered stays open for counsel.
 
-11. **Record the MIT boundary in commit terms, and state what cannot be known.**
-    `LICENSE` 3.6 and `NOTICE` 3 now give the verified prior side: MIT applied to
-    every commit on `main` from the initial commit `5aee287` (2026-11-14)
-    through `1768aad` (2026-11-18), the `LICENSE` blob being unchanged across
-    that range, and the repository has no tags and no releases. The new side
-    starts at the first commit on `main` whose tree contains these documents,
-    whatever its commit message and whether it is a merge, a squash or a direct
-    commit. That commit does not exist yet, so its identifier is not asserted;
-    it must be recorded when the change lands, and until then nothing on `main`
-    is distributed under the draft.
-    Copies taken from an unmerged branch are not releases and carry the draft
-    text; that label does not by itself decide their legal effect. No historical
-    MIT notice is rewritten or removed; `package.json` metadata is not treated as
-    a grant.
+11. **Keep the trademark policy separate from the licence.** `TRADEMARKS.md`
+    no longer cites bespoke licence sections, does not restate licence terms and
+    does not condition distribution on a licence permission it does not grant.
+    It records that BUSL 1.1 grants no right in the Licensor's trademarks or
+    logos, and that the policy grants no right in the Software.
 
-12. **Keep the commercial relicensing right with the Copyright Holder, and say
-    so in every place a recipient could read it the other way.** `LICENSE` 8.5
-    now grants recipients only the non-commercial permission in 4.1 in a
-    contribution; the rights in 8.4 — including relicensing on commercial or
-    other terms — run to the Copyright Holder alone and are not granted to
-    recipients, redistributors or downstream fork maintainers. `LICENSE` 4.4
-    states the direct-grant construction and its three limits: no commercial
-    right downstream, no contributor grant downstream, and no licence in a
-    modifier's own original additions. `LICENSE` 4.2 says the same for a fork's
-    additions, which stay the modifier's to license and do not become part of the
-    Software by being combined with it. The construction is still described as
-    the Copyright Holder's intent, not as settled law.
+12. **Replace the obsolete consent machinery with a procedure the policy
+    actually supports.** The pull-request template no longer asks a contributor
+    to accept `LICENSE` section 8 or to grant relicensing rights. It asks for a
+    short certification that the contributor may submit the work, has identified
+    third-party material, has any necessary organisational authority, and agrees
+    the contribution is licensed under the project's `LICENSE` — the procedure
+    described in `CONTRIBUTING.md`. It is not a CLA, it assigns nothing, and it
+    is not presented as legally sufficient.
 
-13. **Replace automatic, disproportionate termination with notice and cure, and
-    stop inventing a liability cap.** `LICENSE` 11 now terminates only for
-    material breach, on written notice, with a 30-day cure period where cure is
-    possible; minor, technical and accidental breaches do not terminate the
-    licence. The clause that terminated a licence for challenging the Copyright
-    Holder's rights is removed, and bringing or defending a claim is expressly
-    not a termination event. Post-termination duties are limited to stopping use,
-    stopping distribution and deleting copies, preserving copies required by law
-    and permissions already granted to compliant recipients, and expressly not
-    revoking what law does not allow to be revoked; reinstatement is in writing.
-    `LICENSE` 13.2 sets no cap, formula or fixed amount: it records the
-    exclusion intended in 13.1, leaves the extent of any liability where
-    exclusion is not permitted to applicable law as unresolved, and marks any
-    cap or insurance as a question for counsel, because an invented cap can be
-    unenforceable or fall below a statutory minimum.
+13. **Do not declare the licence final.** This ADR stays **Proposed**. The
+    copyright and contracting position must be assessed under applicable law by
+    qualified legal counsel before the licence is treated as binding or
+    published as final; no guardian-participation requirement is asserted here.
+    Until then, the documents say exactly what has not been reviewed, and they
+    distinguish the proposed BUSL 1.1 text from the licence currently in force
+    on `main` (the bespoke `0.4-draft`) and from the MIT terms of earlier
+    copies. No
+    document describes BUSL 1.1 as effective for `main` before this change is
+    merged, and ADR-0001 decision 5 is not marked superseded while this ADR is
+    Proposed.
 
-14. **Classify the non-commercial edge cases, and name the ones left open.**
-    `LICENSE` 1.3 and 1.4 are rewritten so that classroom teaching and unfunded
-    academic research are non-commercial, while an activity that is charged for,
-    revenue-generating or commercially sponsored is commercial, and 1.8 lists
-    the resolved cases (individual, classroom, unfunded research, evaluation;
-    for-profit internal use, employee use, hosted services, commercial
-    distribution, paid sponsorship) and the open ones (non-profit internal use,
-    government and public-sector use, mixed-funded research, donation-funded
-    hosting, donations to contributors). An open case defaults to commercial
-    pending written permission and is recorded in `NOTICE` rather than settled
-    by guesswork.
-
-15. **State only trademark rights that exist.** `TRADEMARKS.md` separates
-    copyright in logo artwork from trademark rights in names and marks, claims no
-    registration, stops treating the palette, screenshots, iconography, package
-    name and command name as trademarks, and replaces the prohibition on uses
-    that "disparage" the project with a restriction on misleading affiliation,
-    false endorsement, deceptive naming and confusing presentation. Criticism,
-    negative reviews, independent reporting, comparison and educational
-    references are expressly permitted.
-
-16. **Make "revocable" mean section 11, and narrow materiality.** `LICENSE` 4.1
-    now says the permission is revocable only through the procedure in section
-    11, and states that no provision grants a right to withdraw it at will, on
-    mere notice or for convenience; the reservation of other rights in 4.3 is
-    unchanged. `LICENSE` 11.2 requires a written notice that identifies the
-    breach and, where cure is possible, what cure requires; a cure within 30
-    days means no termination occurs. Commercial use or distribution without
-    permission and presenting an unexecuted run as `PASS` remain material, but a
-    failure to keep notices is material only when it defeats the purpose of the
-    licence. `LICENSE` 11.3 now says expressly that an accidental or technical
-    violation — including an inadvertent notice omission, a metadata error or a
-    momentary failure corrected promptly — is not material and does not become
-    material unless it continues after written notice. Decision 22 later
-    separates a third, stoppable-but-not-undoable class of breach. `LICENSE`
-    11.8 also preserves 8.3 and 8.9, and explains that survival preserves terms rather
-    than a terminated party's permission, with 11.5 and 11.6 controlling what
-    may still be done. No termination right is added outside section 11.
-
-17. **Remove the last trace of an invented liability formula.** `LICENSE` 13.2
-    now sets no cap, no formula and no fixed amount, and does not assert that
-    any limitation is enforceable. It records the exclusion intended in 13.1,
-    leaves the extent of liability where exclusion is not permitted to
-    applicable law as unresolved in the draft, and marks any cap or insurance as
-    a question for counsel. The earlier "smallest amount applicable law
-    permits" wording, which read as a limitation formula, is gone.
-
-18. **Resolve the donation and hosted-service overlap instead of leaving two
-    rules.** `LICENSE` 1.4(d) no longer classifies the donation-funded free
-    public service that 1.8(m) leaves open. `LICENSE` 1.4(f) now defines when a
-    payment or sponsorship is commercial consideration, excludes a personal
-    gift to a contributor that 1.8(n) addresses, and leaves a donation funding
-    the 1.8(m) service to that paragraph. `LICENSE` 1.8(m) states what it leaves
-    open (free access, and no revenue other than donations that are not
-    consideration), and 1.8(n) distinguishes a personal donation from support
-    connected with the Software or given for influence, access or another
-    benefit, which is commercial under 1.4(f).
-
-19. **Take only the rights a contributor actually has, and state which document
-    governs what.** `LICENSE` 8.2 now asks for the authority a contributor
-    holds, not a claim of personal ownership: third-party material must be
-    licensed in a way that permits the 8.4 grant, and an employer, client or
-    other organisation that owns the contribution must authorise the submission
-    and the grant, or agree separate written terms. `LICENSE` 8.1 records that
-    requirement, 8.3 applies the retained-copyright position to that
-    organisation, and 8.4 grants only to the extent the contributor holds or is
-    authorised to grant the rights. The consent statement in `CONTRIBUTING.md`
-    and the pull request template no longer ask a contributor to confirm that
-    they retain copyright they may not hold; they ask the contributor to
-    identify the rights holder and their authority when they do not. `LICENSE`
-    14.4 now states the hierarchy: `LICENSE` governs permissions in the
-    Software, `TRADEMARKS.md` governs the Brand and grants no software right,
-    and `NOTICE` carries notices and factual disclosures and grants no
-    permission; neither can override `LICENSE`.
-
-20. **Distinguish internal review from independent audit, and stop assuming how
-    the change lands.** `NOTICE` 6.2 now says expressly that the internal
-    security work is produced by the copyright holder or by automated tooling
-    acting for the project, not by an external auditor or certification body,
-    and that a passing automated check establishes only what it tests. `NOTICE`
-    3 no longer assumes the change lands as a merge: the new side begins at the
-    first commit on `main` whose tree contains the documents, however it was
-    created, and the identifier is recorded when it exists rather than guessed.
-    The same correction is made in `LICENSE` 3.6(e) and decision 11.
-
-21. **Separate the three donation cases from the receipt-based rule.**
-    `LICENSE` 1.4(f) no longer treats consideration as commercial merely
-    because it is received by the person or entity that distributes, operates
-    or supports the Software; the test is the benefit given or promised, or a
-    tie to commercial operation, distribution, support, access or promotion.
-    `LICENSE` 1.8 states the three cases explicitly — an unconditional
-    personal gift, a donation that funds the free public service in 1.8(m),
-    and a payment, sponsorship or donation tied to commercial operation or a
-    benefit — and classifies only the third. Paragraphs (m) and (n) stay open
-    for the first two, 1.4(f) cross-refers to them, and no paragraph treats
-    every donation a project operator receives as commercial consideration.
-
-22. **Make the ownership wording neutral and give section 11 three breach
-    classes.** `LICENSE` 8.3 no longer opens by stating that a contributor
-    retains copyright. It records that no ownership is transferred, that
-    copyright stays with whoever actually holds it — contributor, employer,
-    client or other organisation — and that the project receives only the 8.4
-    licence to the extent the grantor holds or is authorised to grant it.
-    `NOTICE` 5 is aligned with that wording, and 11.8 explains survival in terms
-    of the rights holder rather than the contributor. `LICENSE` 11.2 separates
-    a fully curable breach, a breach whose continuing effects can be stopped or
-    mitigated although the past cannot be undone, and a genuinely incurable
-    breach; the middle class gets the 30-day period instead of immediate
-    termination, so the change narrows rather than expands the termination
-    right, and 11.3 says a breach does not become material merely because it
-    cannot be erased. Whether mitigation amounts to cure, and whether the
-    middle class is the right construction, is left to counsel and recorded in
-    `NOTICE`.
+14. **Leave PR #25 open and record the overlap.** PR #25 proposes to record the
+    bespoke boundary commit in the same four files this decision rewrites. It is
+    not merged, closed, rewritten or otherwise modified. Its verified fact is
+    carried into this ADR and `NOTICE` so that nothing it established is lost,
+    and the merge-order and conflict risk is recorded for human review.
 
 ## Consequences
 
-- **The project is no longer open source** in the OSI sense, and must not be
-  described as such. "Source-available" is the accurate term. The roadmap,
-  marketing copy and package metadata must not claim otherwise.
-- **Earlier MIT grants are not revoked for copies already obtained.** This
-  license applies to repository contents from the commit that introduces it. It
-  is not retroactive and does not cancel permissions already granted for earlier
-  versions or copies (`LICENSE` 3.6, `NOTICE` 3). The prior side is recorded
-  exactly (`5aee287` through `1768aad`, no tags, no releases); the first commit
-  under this license is the first commit on `main` that contains these
-  documents, whatever its commit message, and its identifier can only be
-  recorded once that commit exists. What applies to a given copy therefore
-  depends on when it was obtained, and a repository mixing both licences is a
-  labelling question still open.
-- **Contribution friction increases, and consent costs a step.** Contributors
-  must accept the terms in `LICENSE` section 8, which license the contribution
-  to the Copyright Holder broadly enough to relicense the project commercially,
-  while copyright stays with the contributor. They must also record that
-  acceptance explicitly, because the project no longer treats a submitted pull
-  request as agreement; a contributor who does not post the statement is not
-  merged. Some contributors will decline either way; it is a consequence of the
-  policy, not a defect in the draft. Jurisdictions with non-waivable moral
-  rights, corporate contributors and the sufficiency of the consent record still
-  need legal review (recorded as open questions).
-- **Non-commercial forks are now permitted, and the controls are names and
-  notices.** A fork may be published, renamed and distributed free of charge,
-  so `LICENSE` 4.2's conditions and the trademark policy are what keep the
-  official product identifiable. Compliance is not technically enforced; the
-  open question is whether the conditions are sufficient in practice.
-- **Commercial enquiries need a real channel.** `LICENSE` section 5 points to
-  the repository owner account. A written permission process (scope, term,
-  fee, attribution) does not exist yet and is a follow-up deliverable.
-- **Termination and liability now have a defensible shape, not a settled
-  substance.** Notice, cure and materiality replace automatic termination, and
-  the liability section refuses to invent a cap. Whether those choices are
-  enforceable, and what cap or insurance is appropriate, still require counsel.
-- **The trademark policy claims less than it did.** It asserts no registration
-  and no exclusive right beyond what law provides, and it permits criticism and
-  reporting explicitly. That is more accurate but also weaker as an enforcement
-  document; registration remains an open question for the owner.
-- **The draft is not a control.** Nothing here prevents copying, and a draft
-  that is never reviewed provides weaker protection than a reviewed final
-  license. Legal review is the next step, not an optional one.
+- **Once accepted and merged, the project is source-available, not open
+  source.** BUSL 1.1 says so itself, and the README, NOTICE and ADR index must
+  not claim otherwise — including before this decision takes effect, when the
+  documents must describe BUSL 1.1 as proposed. The
+  licence becomes GPL-2.0-or-later for each version on that version's Change
+  Date.
+- **Internal commercial use is now permitted.** The bespoke draft required
+  written permission even for purely internal business use; the Additional Use
+  Grant permits it, together with client-facing consulting where the consultant
+  operates VOLDBASE. That is a deliberate widening of permission, not a
+  narrowing.
+- **Hosted and resale use still require a commercial licence.** Offering
+  VOLDBASE as a service, reselling it, embedding it in a competing product that
+  exposes its functionality, or handing third parties operational control falls
+  outside the grant, and BUSL 1.1 requires a commercial licence for it. No
+  commercial licence process, price or agreement exists yet.
+- **The licence text is no longer bespoke.** The operative terms are standard
+  and externally maintained, which reduces drafting risk and makes the licence
+  recognisable. The cost is that project-specific policy can only appear as
+  parameters and notices, not as added clauses, because Covenant 4 forbids
+  modifying the text.
+- **The bespoke draft is retired but not erased.** The documents stop presenting
+  its clauses as operative, while the history record keeps the boundary and
+  refuses to characterise what effect it had.
+- **Contribution friction falls, and relicensing flexibility goes with it.**
+  Contributors no longer sign a broad relicensing statement, and the project no
+  longer holds rights that would let it sell separate commercial licences over
+  their work. If that flexibility is needed later, it requires a separate
+  agreement and legal review (recorded as open questions).
+- **Earlier MIT grants are not revoked for copies already obtained.** Neither
+  the licence nor the notices are retroactive, and no historical notice is
+  rewritten.
+- **Metadata stays conservative.** `SEE LICENSE IN LICENSE` remains, and the
+  repository's GitHub licence detection may report a generic category for a
+  parameterised licence.
 - **No code impact.** No source file, test, build step, CLI behavior, storage
-  format or execution capability is touched by this ADR.
+  format or execution capability is touched by this decision.
+- **The draft is not a control.** Nothing here prevents copying, and an
+  unreviewed licence gives weaker protection than a reviewed one. Legal review,
+  including enforceability, governing law and the contractual requirements of
+  the grant, is the next step, not an optional one.
 
 ## Alternatives considered
 
+- **Keep the bespoke `0.4-draft` licence.** Rejected: it is long, unreviewed,
+  uses invented definitions and termination rules, requires written permission
+  even for internal business use, and carries a contributor relicensing clause
+  the record cannot support. Replacing it with a standard text removes the
+  drafting risk the owner cannot assess alone.
 - **Keep MIT and rely on a policy document.** Rejected: an explicit MIT grant
   overrides an informal policy, and the contradiction is exactly what this
   change exists to remove.
-- **Business Source License (BUSL) or PolyForm Noncommercial.** Not adopted:
-  both are written for a defined change date or a specific licensor structure,
-  and neither matches the intended combination of allowed personal
-  modification, permissioned commercial use and a reserved brand. They remain
-  reasonable inputs to legal review.
-- **A proprietary, all-rights-reserved license.** Rejected: it would forbid the
-  educational and personal use the owner intends to allow, and would make the
-  source-available publication pointless.
-- **Add a `LICENSE` draft but leave `package.json` and the README alone.**
-  Rejected: it leaves machine-readable and human-readable MIT grants in place,
-  which is the contradiction this ADR is meant to remove.
-- **Rewrite or delete ADR-0001.** Rejected: accepted ADRs are immutable in this
-  repository; the record is superseded, not edited away.
-- **Claim the draft is a final, enforceable license.** Rejected as dishonest;
-  the documents must state exactly what has not been reviewed.
-- **Forbid all distribution of modified versions.** Rejected by the owner:
-  publishing a non-commercial fork is part of the intended permission, and the
-  conditions in `LICENSE` 4.2 address renaming, branding and notices without a
-  case-by-case permission request.
-- **Treat submitting a pull request as implicit consent.** Rejected: it produces
-  no record of what a contributor agreed to or when, it depends on a term buried
-  in a document the contributor may not have read, and the owner asked for
-  documented, affirmative consent instead (`CONTRIBUTING.md`).
-- **Rewrite `LICENSE` history so the MIT period disappears.** Rejected: prior
-  MIT grants cannot be withdrawn by editing the current file, and the record of
-  what was distributed under which terms is the point of `LICENSE` 3.6 and
-  `NOTICE` 3.
-- **Terminate automatically on any breach, including a challenge to the
-  Copyright Holder's rights.** Rejected: it makes an accidental or technical
-  slip indistinguishable from a commercial violation, offers no opportunity to
-  cure, and turns a legal disagreement into a licensing event. Notice, cure and
-  a materiality standard are the proportionate alternative.
-- **Set a nominal liability cap, such as the amount paid or a small fixed sum.**
-  Rejected: for non-commercial use the amount paid is zero, a fixed sum has no
-  legal basis in this draft, and a cap chosen without advice can be
-  unenforceable or below a statutory minimum. The section says what it knows and
-  marks the rest for counsel.
-- **Grant every recipient the same rights as the Copyright Holder, including
-  commercial relicensing.** Rejected: it would let any recipient sell or
-  sublicense the Software and would undo the commercial protection the model
-  exists to preserve. The relicensing right stays with the Copyright Holder
-  (`LICENSE` 4.4, 8.4, 8.5).
-- **Keep the "disparage" prohibition and treat colours, screenshots and command
-  names as trademarks.** Rejected: it would restrict truthful criticism, claim
-  rights that are not established, and confuse copyright in assets with
-  trademark rights in marks.
+- **Write a modified or trimmed BUSL 1.1.** Rejected: Covenant 4 forbids
+  modifying the licence in any way other than filling the parameters and the
+  Additional Use Grant, and a modified text could not honestly be called BUSL
+  1.1.
+- **Grant broader production use in the Additional Use Grant, including hosted
+  services.** Rejected by the owner: allowing VOLDBASE itself to be offered as a
+  managed or hosted product would defeat the purpose of a time-limited
+  source-available licence, and the grant is deliberately limited to internal
+  use and consulting.
+- **Draft the exclusions as prohibitions ("you may not offer a hosted
+  service").** Rejected: Covenant 2 requires the Additional Use Grant not to
+  impose additional restrictions on rights granted by the licence. A prohibition
+  framed as a licence restriction invites exactly that objection; describing the
+  grant's scope does not.
+- **Adopt PolyForm Noncommercial or a proprietary all-rights-reserved
+  licence.** Rejected: PolyForm has no Change Date and no automatic open-source
+  transition, and an all-rights-reserved licence would forbid the internal,
+  educational and non-production use the owner intends to allow.
+- **Carry the bespoke contributor relicensing clause into the BUSL documents.**
+  Rejected: BUSL 1.1 grants no such right, no contributor agreement exists, and
+  asserting a relicensing right the record does not support would be a false
+  claim.
+- **Invent a CLA to recover relicensing flexibility.** Rejected: it would not be
+  legally reviewed, and a drafted CLA presented as operative is exactly the
+  overreach this ADR removes.
+- **Mark this ADR Accepted and publish the licence as final.** Rejected as
+  dishonest: there has been no legal review, and no conclusion about
+  enforceability or contractual formalities has been reached.
+- **Rewrite or delete ADR-0001, or rewrite `LICENSE` history so earlier periods
+  disappear.** Rejected: accepted ADRs are immutable and prior grants cannot be
+  withdrawn by editing the current file; the record of what was distributed
+  under which terms is the point of `NOTICE` section 3.
+- **Guess the BUSL boundary commit or reuse PR #25's branch.** Rejected: the
+  boundary is a fact about `main` after merge, not a prediction, and PR #25 must
+  stay untouched for human review.

@@ -1,142 +1,84 @@
 # Contributing to VOLDBASE
 
-VOLDBASE accepts non-commercial contributions only, and only from a contributor
-who has recorded an explicit, affirmative acceptance of the contribution terms.
-This page describes that procedure. The terms themselves are
-[`LICENSE` section 8](LICENSE); this page does not replace them.
+**Licensing status.** This branch proposes distributing VOLDBASE under the
+Business Source License 1.1 (BUSL 1.1), which is source-available and not open
+source. BUSL 1.1 is not yet in force on `main`: `main` currently carries the
+retired bespoke VOLDBASE Source-Available License (`0.4-draft`), and the
+proposed text applies only once this change is merged. Read [`LICENSE`](LICENSE)
+first; it is the only document that grants a right in the Software, and this
+page does not replace it.
 
-**Read [`LICENSE`](LICENSE) first.** VOLDBASE is source-available, not open
-source. Commercial use, commercial distribution and selling require prior
-written permission from the copyright holder (`LICENSE` section 5).
+## What a contribution licenses
 
-## What acceptance means
+When you submit a contribution, you license it to be distributed as part of
+VOLDBASE under the project's `LICENSE` as that file stands when the
+contribution is distributed: the proposed BUSL 1.1 once this branch is merged
+into `main`, and the bespoke draft that `main` currently carries until then.
+Recipients of VOLDBASE receive their rights from that licence; under the
+proposed BUSL 1.1 text, on each version's Change Date those rights become the
+Change License rights (GPL-2.0-or-later) for that version.
 
-You keep the copyright you hold in your contribution, and an organisation that
-holds it keeps it. Nothing is assigned, and the project does not claim ownership
-of it (`LICENSE` 8.3). If you contribute material you do not own, you grant only
-the rights you are authorised to grant, and the material must be identified and
-properly licensed (`LICENSE` 8.2(b), 8.4).
+That is the whole of it:
 
-By accepting the contribution terms you license your contribution to
-Taqiyeddin Maatlia, the copyright holder, so that the project can maintain and
-distribute it as part of VOLDBASE (`LICENSE` 8.4). That licence is:
+- **You keep the copyright you hold.** Nothing is assigned, and the project does
+  not claim ownership of your contribution.
+- **This is not a CLA and not a contributor licence agreement.** The project has
+  no CLA, and this page does not create one.
+- **No relicensing right is claimed.** BUSL 1.1 grants the Licensor no ownership
+  of your contribution and no right to relicense it outside what distributing it
+  under BUSL 1.1 (and, from the Change Date, under the Change License) already
+  involves. If the project ever needed broader rights — for example to offer
+  your contribution under separate commercial terms — that would require a
+  separate written agreement, which does not exist today.
+- **You grant only what you are entitled to grant.** If you do not hold the
+  rights in the contribution (for example because your employer or a client
+  does), you must have that rights holder's authority before submitting.
 
-| Right | Scope |
-| --- | --- |
-| Reproduce, store, archive | the contribution, as part of the Software |
-| Modify and create derivative works | the contribution, as part of the Software |
-| Distribute and publicly display | the contribution, as part of the Software or a derivative of it |
-| Sublicense through multiple tiers | the contribution, as part of the Software |
-| License under other terms, including commercial terms | the contribution, as part of the Software, including a future licence that replaces the current draft |
+The limits of this position are recorded in [`NOTICE`](NOTICE) section 8 and in
+[ADR-0020](docs/adr/0020-licensing-model.md). They are open questions for legal
+review, not settled law.
 
-It is perpetual, irrevocable, worldwide, royalty-free, non-exclusive,
-transferable and sublicensable for those purposes. It is a licence, not an
-assignment.
+## What you are asked to confirm
 
-The grant is to the copyright holder only. Recipients of VOLDBASE receive the
-non-commercial permissions in `LICENSE` section 4.1 in your contribution, not
-the rights in section 8.4, so no downstream recipient or fork maintainer can
-relicense your work on commercial terms (`LICENSE` 4.4 and 8.5).
+Submissions are accepted only with the short certification in the pull-request
+template:
 
-**The commercial relicensing permission.** The last row is the commercial
-element, and it is the reason the grant is broad: `LICENSE` section 5 makes
-commercial use available only by written permission, so the copyright holder
-can grant that permission only if your contribution can be offered to a
-licensee under commercial terms. The grant covers your contribution as part of
-this Software only — not your other work, not your name or likeness, and not
-any project of yours outside VOLDBASE.
+1. you are the author of the contribution, or you have the right to submit it;
+2. any third-party material in it is identified, properly licensed, and its
+   licence permits it to be distributed as part of VOLDBASE;
+3. if your employer, client or another organisation owns or controls the
+   contribution, you have its authority to submit it; and
+4. you agree the contribution is licensed under the project's `LICENSE` as part
+   of VOLDBASE.
 
-It is the full extent of what you grant. No other right is taken, and nothing
-in it obliges you to maintain, support or further contribute to the project.
+Opening a pull request does not by itself record anything, so complete the
+certification in the pull request itself. Nothing is agreed by silence, by a
+commit trailer or by a review comment.
 
-## How to record acceptance
-
-Acceptance is **not** inferred from opening a pull request, pushing a commit,
-attaching a patch or opening an issue. Those acts alone do not record consent,
-and a contribution without a recorded statement is not merged.
-
-1. In your pull request, post a comment containing this statement, with your
-   own name or GitHub handle filled in:
-
-   > I have read and agree to the VOLDBASE Contribution Terms in `LICENSE`
-   > section 8 for the contributions in this pull request. I confirm that:
-   >
-   > - I am the author of these contributions, or I have the right to submit
-   >   them;
-   > - I hold the rights needed to grant the licence in `LICENSE` section 8.4
-   >   for the whole contribution, or the person or organisation that holds
-   >   those rights has authorised me to grant that licence on these terms, and
-   >   that authority is identified in this comment;
-   > - any third-party material in the contribution is identified, is properly
-   >   licensed, and its licence permits the grant in `LICENSE` section 8.4; and
-   > - I understand that I keep any copyright I hold, and that nothing in this
-   >   statement assigns copyright.
-   >
-   > Signed: _your name or GitHub handle_, _date (YYYY-MM-DD)_
-
-   If you do not hold copyright in the contribution — for example because your
-   employer, client or another organisation does — say so in the same comment,
-   identify the rights holder, and state the authority you have to submit it. Do
-   not claim copyright you do not hold.
-
-2. If you are contributing on behalf of an organisation, or the contribution is
-   owned or controlled by your employer, client or another organisation, that
-   organisation must either authorise you, in the same comment, to grant the
-   `LICENSE` section 8.4 licence, or agree separate written terms with the
-   copyright holder. Do not submit until one of these is in place (`LICENSE` 8.1
-   and 8.2(d)).
-
-3. If you cannot use the pull request interface, send the same statement to the
-   copyright holder in writing — through the repository owner account on GitHub
-   (github.com/Zakariaika) — before or with the contribution, and it will be
-   recorded with it.
-
-The statement above is the whole of the acceptance: nothing is agreed by
-silence, by a commit trailer, or by a "looks good to me" review.
-
-An acceptance posted on a pull request covers the commits in it when the
-statement was posted and any further commits you push to that same pull request
-before it is merged. If the change becomes materially different, a maintainer
-may ask you to confirm again before the merge. Opening a new pull request
-requires a new statement, and if a pull request is split or replaced, post a
-statement on each replacement.
-
-## What maintainers must do
-
-- Do not merge a contribution that has no recorded acceptance statement from
-  the contributor.
-- Record where the statement is (the pull request comment) so it stays with the
-  contribution's history.
-- Keep the recorded statement for as long as the contribution remains in the
-  Software (`LICENSE` 8.10).
-- Do not edit or reinterpret a contributor's statement, and do not accept one
-  on a contributor's behalf.
-
-## Limits of this procedure
-
-This is a documented consent procedure, not a legal conclusion. It has not been
-reviewed by a lawyer, and it is not a claim that it binds every contributor in
-every jurisdiction, or that it is sufficient for the project's intended
-relicensing flexibility. Non-waivable moral rights, corporate contributors,
-contributors who are minors and the evidential weight of a pull request comment
-are open questions recorded in [`NOTICE`](NOTICE) and
-[ADR-0020](docs/adr/0020-licensing-model.md).
-
-The statement identifies you by the name or handle you choose. It does not
-verify your legal identity, that you own what you submit, or that you have
-authority to license it; a GitHub account is not proof of any of those things.
-If you are a minor, if you contribute in the course of employment or under a
-contract that gives your employer rights in your work, or if your jurisdiction
-requires a particular form of agreement, do not submit until the copyright
-holder has agreed how to handle it.
+If you are contributing on behalf of an organisation that requires its own
+agreement before its work is licensed, do not submit until that agreement is in
+place with the copyright holder.
 
 ## Practical notes
 
 - Contribution scope, coding conventions and the checks a change must pass are
-  in the [README](README.md#development). No source file, test or behaviour
-  change is implied by this document.
+  in the [README](README.md#development). This document implies no source, test
+  or behaviour change.
 - Do not contribute third-party code unless it is clearly identified, properly
-  licensed for that use, and its notices are preserved (`LICENSE` 8.2(b)).
-- Do not contribute code you are not authorised to license on these terms. If
-  your employer or another organisation owns the code, obtain its authority (or
-  separate written terms) before submitting.
+  licensed for that use, and its notices are preserved.
+- Do not contribute code you are not authorised to license on these terms.
+- If you are a minor, or if your contribution is made in the course of
+  employment or under a contract that gives someone else rights in your work,
+  raise that in the pull request rather than assuming the certification covers
+  it.
+
+## Status of this policy
+
+This is a documented contribution policy, not a legal conclusion. It has not
+been reviewed by a lawyer, and the licensing documents it refers to are a
+proposed draft: the transition to BUSL 1.1 is proposed in an unmerged pull
+request and is not yet in force on `main`. The copyright and contracting
+position must be assessed under applicable law by qualified legal counsel before
+the licence is treated as binding. No guardian-participation requirement is
+asserted here. If you need certainty before contributing, ask through the
+repository owner account on GitHub (github.com/Zakariaika) first.

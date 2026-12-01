@@ -30,7 +30,7 @@ Rules:
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| [0001](0001-product-scope.md) | Product scope and result taxonomy | Superseded by 0020 (decision 5 only; decisions 1–4 remain in force) |
+| [0001](0001-product-scope.md) | Product scope and result taxonomy | Accepted (decisions 1–4, and decision 5 until a replacement is accepted; decision 5 is proposed for supersession by 0020, which is still Proposed) |
 | [0002](0002-language-and-runtime.md) | Language, runtime and toolchain | Accepted |
 | [0003](0003-modular-monolith.md) | Modular monolith with ports and adapters | Accepted |
 | [0004](0004-local-first.md) | Local-first V0.1 with a hosted-ready seam | Accepted |
@@ -49,5 +49,5 @@ Rules:
 | [0017](0017-architecture-intelligence.md) | Architecture intelligence: a derived, non-persisted projection | Accepted |
 | [0018](0018-execution-control-plane-and-sandbox-boundaries.md) | Execution control plane and sandbox boundaries | Proposed |
 | [0019](0019-isolation-runtime-selection.md) | Isolation runtime selection for the execution engine | Proposed |
-| [0020](0020-licensing-model.md) | Licensing model: source-available, non-commercial by default | Proposed |
+| [0020](0020-licensing-model.md) | Licensing model: Business Source License 1.1 with a limited production-use grant | Proposed |
 | [0021](0021-python-static-analysis.md) | Python parsing, analysis schema evolution and migration integrity (analysis and storage schema versions deferred to a unified decision) | Proposed |
